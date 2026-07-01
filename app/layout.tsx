@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
-import CursorSpotlight from "@/components/CursorSpotlight";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -31,10 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
-      <body>
-        <CursorSpotlight />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

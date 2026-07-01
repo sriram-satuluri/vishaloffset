@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { NAV_LINKS } from "@/lib/data";
 
@@ -14,24 +14,17 @@ type Props = {
 
 export default function Navbar({ variant = "home" }: Props) {
   const pathname = usePathname();
-  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(variant === "subpage");
   const [activeSection, setActiveSection] = useState<string>("");
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   // Scroll detection
   useEffect(() => {
-    const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.body.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
-      if (variant === "home") {
-        setScrolled(scrollTop > 60);
-      } else {
-        setScrolled(true);
-      }
-    };
+    if (variant !== "home") {
+      setScrolled(true);
+      return;
+    }
+    const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -40,7 +33,7 @@ export default function Navbar({ variant = "home" }: Props) {
   // Active section detection (home only)
   useEffect(() => {
     if (variant !== "home") return;
-    const ids = ["home", "services", "our-work", "process", "about", "contact"];
+    const ids = ["home", "work", "enquire", "visit"];
     const observers: IntersectionObserver[] = [];
     ids.forEach((id) => {
       const el = document.getElementById(id);
@@ -80,26 +73,15 @@ export default function Navbar({ variant = "home" }: Props) {
   // Is a nav item currently "active"?
   const isActive = (href: string): boolean => {
     if (href.startsWith("/#") && pathname === "/") {
-      return activeSection === href.replace("/#", "");
+      // The Contact link maps to the map/visit section at the bottom of home
+      const id = href.replace("/#", "");
+      return activeSection === (id === "contact" ? "visit" : id);
     }
     return pathname === href;
   };
 
-  // Map old section labels to new behaviour
-  const isOnSubpage = variant === "subpage";
-
   return (
     <>
-      {/* Scroll progress bar */}
-      <div
-        className="fixed top-0 left-0 z-[70] h-[2px] pointer-events-none transition-all duration-75"
-        style={{
-          width: `${scrollProgress}%`,
-          background: "linear-gradient(to right, #B5882A, #C9A45A, #E8C97A)",
-          boxShadow: "0 0 8px rgba(201,164,90,0.6)",
-        }}
-      />
-
       {/* Navbar */}
       <nav
         className="fixed inset-x-0 top-0 z-50 transition-all duration-500"
