@@ -10,9 +10,12 @@ import type { NextConfig } from "next";
  * - frame-src allows only the OpenStreetMap embed in the footer.
  * - frame-ancestors 'none' prevents this site being embedded (clickjacking).
  */
+// React's dev-mode debugging needs eval; production never does.
+const isDev = process.env.NODE_ENV === "development";
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https://images.unsplash.com data:",
   "font-src 'self'",

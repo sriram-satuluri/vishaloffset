@@ -1,12 +1,53 @@
 @import "tailwindcss";
 
+/* ── Overprint design tokens ──────────────────────────────────────
+   Paper + the four process inks. Accents are only ever C, M, Y or K. */
+@theme inline {
+  --color-paper: #F5F0E8;
+  --color-paper-2: #ECE4D6;
+  --color-ink: #17140F;
+  --color-cyan: #00A0DC;
+  --color-magenta: #D4006E;
+  --color-yellow: #FFD500;
+
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   overflow-x: hidden;
-  font-family: var(--font-inter, system-ui, -apple-system, sans-serif);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 3px;
+}
+
+/* Halftone dot screen — tints with currentColor */
+.halftone {
+  background-image: radial-gradient(currentColor 1.1px, transparent 1.4px);
+  background-size: 11px 11px;
+}
+
+/* Uncoated-paper grain */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
 @keyframes marquee {
@@ -15,5 +56,10 @@ body {
 }
 
 .anim-marquee {
-  animation: marquee 38s linear infinite;
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-marquee { animation: none; }
 }

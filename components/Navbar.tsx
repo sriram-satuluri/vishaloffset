@@ -1,229 +1,109 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import Logo from "@/components/Logo";
 import { NAV_LINKS } from "@/lib/data";
 
-type Props = {
-  /** If on a sub-page (legacy/gifts), default visual treatment is the "scrolled" (light) one */
-  variant?: "home" | "subpage";
-};
-
-export default function Navbar({ variant = "home" }: Props) {
+export default function Navbar() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(variant === "subpage");
-  const [activeSection, setActiveSection] = useState<string>("");
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Scroll detection
   useEffect(() => {
-    if (variant !== "home") {
-      setScrolled(true);
-      return;
-    }
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [variant]);
+  }, []);
 
-  // Active section detection (home only)
+  // Close the drawer when resizing up to desktop (links close it on click)
   useEffect(() => {
-    if (variant !== "home") return;
-    const ids = ["home", "work", "enquire", "visit"];
-    const observers: IntersectionObserver[] = [];
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveSection(id); },
-        { threshold: 0.3 }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((o) => o.disconnect());
-  }, [variant]);
-
-  // Close mobile menu on desktop resize
-  useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 1024) setMenuOpen(false); };
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Handle nav click: on home → smooth scroll; on sub-page → navigate to home#hash
-  const handleNavClick = (href: string, e: React.MouseEvent) => {
-    setMenuOpen(false);
-    if (href.startsWith("/#")) {
-      const id = href.replace("/#", "");
-      if (pathname === "/") {
-        e.preventDefault();
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      } else {
-        // let the Link navigate to / with the hash; Next will trigger scroll
-        // (browsers handle #hash automatically on full-page nav)
-      }
-    }
-  };
-
-  // Is a nav item currently "active"?
-  const isActive = (href: string): boolean => {
-    if (href.startsWith("/#") && pathname === "/") {
-      // The Contact link maps to the map/visit section at the bottom of home
-      const id = href.replace("/#", "");
-      return activeSection === (id === "contact" ? "visit" : id);
-    }
-    return pathname === href;
-  };
+  const isActive = (href: string) => !href.includes("#") && pathname === href;
 
   return (
     <>
-      {/* Navbar */}
-      <nav
-        className="fixed inset-x-0 top-0 z-50 transition-all duration-500"
-        style={{
-          background: scrolled ? "rgba(250,247,241,0.97)" : "transparent",
-          backdropFilter: scrolled ? "blur(16px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(181,136,42,0.16)" : "none",
-        }}
+      <header
+        className={`fixed inset-x-0 top-0 z-50 bg-paper/90 backdrop-blur-md border-b transition-colors duration-300 ${
+          scrolled ? "border-ink/10" : "border-transparent"
+        }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-16 lg:h-20">
-          <Link href="/" aria-label="Vishal Offset — Home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={scrolled ? "/logo.svg" : "/logo-light.svg"}
-              alt="Vishal Offset"
-              style={{ height: 40, width: "auto", transition: "all 0.4s" }}
-            />
+        <nav className="max-w-7xl mx-auto px-5 lg:px-10 h-16 lg:h-[72px] flex items-center justify-between">
+          <Link href="/" aria-label="Vishal Offset — home">
+            <Logo />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-7">
-            {NAV_LINKS.map((link) => {
-              const active = isActive(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(link.href, e)}
-                  className="relative text-[11px] tracking-[0.15em] uppercase font-medium transition-all duration-300"
-                  style={{ color: active ? "#B5882A" : scrolled ? "#5C4A2A" : "rgba(247,242,234,0.6)" }}
-                >
-                  {link.label}
-                  {active && (
-                    <motion.div
-                      layoutId="nav-indicator"
-                      className="absolute -bottom-1 left-0 right-0 h-px"
-                      style={{ background: "#B5882A" }}
-                    />
-                  )}
-                </Link>
-              );
-            })}
+          <div className="hidden lg:flex items-center gap-9">
+            {NAV_LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="relative text-[15px] font-medium text-ink/80 hover:text-ink transition-colors"
+              >
+                {l.label}
+                {isActive(l.href) && (
+                  <motion.span layoutId="nav-ink" className="absolute -bottom-1.5 left-0 right-0 h-[3px] bg-magenta" />
+                )}
+              </Link>
+            ))}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <Link
-              href="/#contact"
-              onClick={(e) => handleNavClick("/#contact", e)}
-              className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium transition-all duration-300 border"
-              style={{
-                borderColor: scrolled ? "#B5882A" : "rgba(247,242,234,0.28)",
-                color: scrolled ? "#B5882A" : "#F7F2EA",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "#B5882A";
-                (e.currentTarget as HTMLAnchorElement).style.color = "#fff";
-                (e.currentTarget as HTMLAnchorElement).style.borderColor = "#B5882A";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "transparent";
-                (e.currentTarget as HTMLAnchorElement).style.color = scrolled ? "#B5882A" : "#F7F2EA";
-                (e.currentTarget as HTMLAnchorElement).style.borderColor = scrolled ? "#B5882A" : "rgba(247,242,234,0.28)";
-              }}
+              href="/#quote"
+              className="hidden sm:inline-flex items-center h-10 px-5 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-magenta transition-colors"
             >
-              Get a Quote
+              Get a quote
             </Link>
             <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="lg:hidden p-1 transition-colors"
-              style={{ color: scrolled ? "#1A1209" : "#F7F2EA" }}
-              aria-label="Open menu"
+              onClick={() => setOpen((v) => !v)}
+              className="lg:hidden w-10 h-10 grid place-items-center rounded-full border border-ink/15"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
             >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      {/* Mobile menu drawer */}
       <AnimatePresence>
-        {menuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-40 lg:hidden"
-              style={{ background: "rgba(16,13,8,0.72)", backdropFilter: "blur(4px)" }}
-            />
-            <motion.div
-              initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
-              transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
-              className="fixed inset-y-0 right-0 z-50 w-72 lg:hidden flex flex-col"
-              style={{ background: "#1A1209", borderLeft: "1px solid rgba(181,136,42,0.14)" }}
-            >
-              <div className="flex items-center justify-between px-6 py-5" style={{ borderBottom: "1px solid rgba(181,136,42,0.1)" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo-light.svg" alt="Vishal Offset" style={{ height: 32, width: "auto" }} />
-                <button onClick={() => setMenuOpen(false)} style={{ color: "rgba(247,242,234,0.45)" }} aria-label="Close menu">
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <div className="flex-1 px-6 py-4 overflow-y-auto">
-                {NAV_LINKS.map((link, i) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 + 0.08 }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={(e) => handleNavClick(link.href, e)}
-                      className="block w-full text-left py-3.5 text-[12px] tracking-[0.18em] uppercase font-medium transition-colors"
-                      style={{
-                        color: isActive(link.href) ? "#C9A45A" : "rgba(247,242,234,0.45)",
-                        borderBottom: "1px solid rgba(181,136,42,0.07)",
-                      }}
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-              <div className="px-6 py-6 space-y-3" style={{ borderTop: "1px solid rgba(181,136,42,0.1)" }}>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 top-16 z-40 lg:hidden bg-paper border-b border-ink/10 shadow-lg"
+          >
+            <div className="px-5 py-6 flex flex-col">
+              {NAV_LINKS.map((l) => (
                 <Link
-                  href="/#contact"
-                  onClick={(e) => handleNavClick("/#contact", e)}
-                  className="block w-full py-3 text-center text-[11px] tracking-[0.2em] uppercase font-medium transition-all"
-                  style={{ background: "#B5882A", color: "#fff" }}
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="py-3 font-display text-2xl font-bold tracking-tight border-b border-ink/10"
                 >
-                  Get a Quote
+                  {l.label}
                 </Link>
-                <a
-                  href="tel:+919898010552"
-                  className="flex items-center justify-center gap-2 text-[11px] tracking-wider transition-colors"
-                  style={{ color: "rgba(181,136,42,0.5)" }}
-                >
-                  <Phone className="w-3 h-3" />
-                  +91 98980 10552
-                </a>
-              </div>
-            </motion.div>
-          </>
+              ))}
+              <Link
+                href="/#quote"
+                onClick={() => setOpen(false)}
+                className="mt-6 inline-flex justify-center items-center h-12 rounded-full bg-ink text-paper font-semibold"
+              >
+                Get a quote
+              </Link>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

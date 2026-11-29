@@ -1,226 +1,177 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import MagneticButton from "@/components/MagneticButton";
-import { SAJAVVAT, SAJAVVAT_CATEGORIES } from "@/lib/data";
+import Reveal from "@/components/Reveal";
+import SmartImage from "@/components/SmartImage";
+import { Slug } from "@/components/Print";
+import {
+  CONTACT, INK_BG, INK_SHADOW, SAJAVVAT, SAJAVVAT_COLLECTIONS, SAJAVVAT_GALLERY_FALLBACKS, whatsappLink,
+} from "@/lib/data";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } },
+export const metadata: Metadata = {
+  title: "Sajavvat — Custom Envelopes, Festive Decor & Hampers",
+  description:
+    "Sajavvat is the creative wing of Vishal Offset, Vadodara: custom envelopes, destination-wedding stationery, decorative rangoli, Ganpati danglers and Diwali hampers.",
+  alternates: { canonical: "/sajavvat" },
 };
 
-/**
- * Sajavvat — the creative wing of Vishal Offset.
- * Custom envelopes, decor pieces, and celebratory gifting.
- *
- * Drop real photos into /public/sajavvat/ with these filenames to override
- * the Unsplash fallbacks:
- *   envelopes.jpg · decor.jpg · gifting.jpg
- *   gallery-1.jpg ... gallery-6.jpg
- */
+const catalogueLink = whatsappLink("Hi Sajavvat! Could you share your catalogue?");
+
 export default function SajavvatPage() {
   return (
-    <div style={{ fontFamily: "var(--font-inter, system-ui, sans-serif)" }}>
-      <Navbar variant="subpage" />
+    <>
+      <Navbar />
+      <main>
+        {/* Hero */}
+        <section className="relative bg-magenta text-paper pt-32 lg:pt-40 overflow-hidden">
+          <div aria-hidden className="absolute -right-24 top-16 w-[460px] h-[460px] rounded-full halftone text-yellow/40" />
+          <div aria-hidden className="absolute -left-16 bottom-24 w-[260px] h-[260px] rounded-full bg-yellow mix-blend-multiply opacity-90" />
 
-      {/* ── 1. HERO ────────────────────────────────────────────────── */}
-      <section className="pt-40 pb-24 lg:pt-52 lg:pb-32" style={{ background: "#F7F2EA" }}>
-        <div className="max-w-4xl mx-auto px-6 lg:px-10 text-center">
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-3 mb-10"
-            style={{ color: "rgba(181,136,42,0.75)" }}
-          >
-            <span style={{ width: 20, height: 1, background: "#B5882A" }} />
-            <Sparkles className="w-3 h-3" />
-            <span className="text-[10px] tracking-[0.32em] uppercase">{SAJAVVAT.tagline}</span>
-            <span style={{ width: 20, height: 1, background: "#B5882A" }} />
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1], delay: 0.15 }}
-            style={{
-              fontFamily: "var(--font-cormorant, Georgia, serif)",
-              fontStyle: "italic",
-              fontSize: "clamp(4.5rem, 12vw, 9rem)",
-              fontWeight: 400,
-              color: "#1A1209",
-              letterSpacing: "-0.025em",
-              lineHeight: 0.95,
-            }}
-          >
-            {SAJAVVAT.name}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55 }}
-            className="mt-8 text-base lg:text-lg leading-relaxed max-w-md mx-auto"
-            style={{ color: "#5C4A2A", fontWeight: 300 }}
-          >
-            {SAJAVVAT.short}
-          </motion.p>
-        </div>
-      </section>
-
-      {/* ── 2. THREE CATEGORIES — alternating, 7/5 asymmetric ─────── */}
-      <section className="py-24 lg:py-32" style={{ background: "#FAF7F1" }}>
-        <div className="max-w-6xl mx-auto px-6 lg:px-10 space-y-24 lg:space-y-36">
-          {SAJAVVAT_CATEGORIES.map((c, i) => {
-            const flip = i % 2 === 1;
-            return (
-              <motion.div
-                key={c.id}
-                variants={fadeUp} initial="hidden" whileInView="show"
-                viewport={{ once: true, margin: "-80px" }}
-                className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center ${flip ? "lg:[direction:rtl]" : ""}`}
-              >
-                {/* Image — 7/12 */}
-                <div className="lg:col-span-7 lg:[direction:ltr]">
-                  <div
-                    className="relative overflow-hidden"
-                    style={{ aspectRatio: "5 / 4", background: c.tone }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={c.image}
-                      alt={c.title}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] hover:scale-105"
-                      style={{ transitionTimingFunction: "cubic-bezier(0.2,0.8,0.2,1)" }}
-                      onError={(e) => {
-                        const t = e.currentTarget as HTMLImageElement;
-                        if (!t.dataset.fallback) {
-                          t.dataset.fallback = "1";
-                          const fb: Record<string, string> = {
-                            envelopes: "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=1200&q=80&auto=format&fit=crop",
-                            decor:     "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=80&auto=format&fit=crop",
-                            gifting:   "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1200&q=80&auto=format&fit=crop",
-                          };
-                          t.src = fb[c.id] || fb.gifting;
-                        }
-                      }}
-                    />
-                  </div>
-                </div>
-
-                {/* Copy — 5/12 */}
-                <div className="lg:col-span-5 lg:[direction:ltr]">
-                  <div className="text-[10px] tracking-[0.28em] uppercase mb-4" style={{ color: "#B5882A" }}>
-                    0{i + 1}
-                  </div>
-                  <h2
-                    className="mb-5"
-                    style={{
-                      fontFamily: "var(--font-cormorant, Georgia, serif)",
-                      fontSize: "clamp(2rem, 4vw, 3rem)",
-                      fontWeight: 400,
-                      color: "#1A1209",
-                      lineHeight: 1.05,
-                      letterSpacing: "-0.01em",
-                    }}
-                  >
-                    {c.title}
-                  </h2>
-                  <p className="text-base leading-relaxed" style={{ color: "#5C4A2A", fontWeight: 300 }}>
-                    {c.blurb}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ── 3. GALLERY — 6 tiles, no chrome ───────────────────────── */}
-      <section className="py-24 lg:py-32" style={{ background: "#F7F2EA" }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <motion.p
-            variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
-            className="text-[10px] tracking-[0.28em] uppercase text-center mb-12"
-            style={{ color: "#B5882A" }}
-          >
-            Selected Pieces
-          </motion.p>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {[1, 2, 3, 4, 5, 6].map((n, i) => (
-              <motion.div
-                key={n}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: (i % 3) * 0.07, duration: 0.6 }}
-                viewport={{ once: true }}
-                className="relative overflow-hidden group"
-                style={{ aspectRatio: "1 / 1", background: "#2A2010" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/sajavvat/gallery-${n}.jpg`}
-                  alt={`Sajavvat piece ${n}`}
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-105"
-                  style={{ transitionTimingFunction: "cubic-bezier(0.2,0.8,0.2,1)" }}
-                  onError={(e) => {
-                    const t = e.currentTarget as HTMLImageElement;
-                    if (!t.dataset.fallback) {
-                      t.dataset.fallback = "1";
-                      const fbs = [
-                        "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=900&q=80&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=900&q=80&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=900&q=80&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=900&q=80&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=900&q=80&auto=format&fit=crop",
-                        "https://images.unsplash.com/photo-1591348278863-a8fb3887e2aa?w=900&q=80&auto=format&fit=crop",
-                      ];
-                      t.src = fbs[(n - 1) % fbs.length];
-                    }
-                  }}
-                />
-              </motion.div>
-            ))}
+          <div className="relative max-w-7xl mx-auto px-5 lg:px-10 pb-20 lg:pb-28">
+            <Reveal>
+              <Slug className="text-yellow mb-6">{SAJAVVAT.tagline} · Vadodara</Slug>
+              <h1 className="font-serif italic leading-[0.8] tracking-[-0.02em] text-[clamp(5.5rem,17vw,15rem)]">
+                Sajavvat
+              </h1>
+            </Reveal>
+            <div className="mt-10 grid lg:grid-cols-12 gap-10 items-end">
+              <Reveal delay={0.15} className="lg:col-span-7">
+                <p className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold tracking-tight leading-[1.1]">
+                  {SAJAVVAT.promise}
+                </p>
+                <p className="mt-5 text-lg lg:text-xl text-paper/85 max-w-xl leading-relaxed">{SAJAVVAT.intro}</p>
+              </Reveal>
+              <Reveal delay={0.25} className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
+                <a
+                  href={catalogueLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 h-14 px-7 rounded-full bg-yellow text-ink font-semibold text-lg hover:bg-paper transition-colors"
+                >
+                  <MessageCircle className="w-5 h-5" /> Ask for the catalogue
+                </a>
+                <a
+                  href={CONTACT.instagramSajavvat}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 h-14 px-7 rounded-full border-2 border-paper/50 font-semibold text-lg hover:border-paper transition-colors"
+                >
+                  {SAJAVVAT.handle} <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </Reveal>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── 4. QUIET CONTACT STRIP ────────────────────────────────── */}
-      <section className="py-20 lg:py-28" style={{ background: "#100D08" }}>
-        <div className="max-w-3xl mx-auto px-6 lg:px-10 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            style={{
-              fontFamily: "var(--font-cormorant, Georgia, serif)",
-              fontStyle: "italic",
-              fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
-              fontWeight: 400,
-              color: "#F7F2EA",
-              lineHeight: 1.3,
-            }}
-            className="mb-8"
-          >
-            Tell us about the occasion.
-          </motion.p>
-          <MagneticButton
-            as="a" href="/#enquire"
-            className="inline-flex items-center px-7 py-3 text-[11px] tracking-[0.22em] uppercase font-medium"
-            style={{ background: "#B5882A", color: "#fff" }}
-          >
-            Start an Enquiry <ArrowRight className="w-3.5 h-3.5 ml-3" />
-          </MagneticButton>
-        </div>
-      </section>
+          {/* Seasons ticker */}
+          <div className="relative bg-yellow text-ink py-4 overflow-hidden">
+            <div className="flex whitespace-nowrap anim-marquee w-max">
+              {[...SAJAVVAT.seasons, ...SAJAVVAT.seasons, ...SAJAVVAT.seasons, ...SAJAVVAT.seasons].map((s, i) => (
+                <span key={i} className="font-display text-xl font-bold px-6">
+                  {s} <span className="text-magenta ml-6">✦</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
 
+        {/* Collections */}
+        <section className="py-24 lg:py-32">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10">
+            <Reveal className="mb-16 lg:mb-24 max-w-3xl">
+              <Slug className="text-magenta mb-4">Three collections</Slug>
+              <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.4rem,5.5vw,4.5rem)]">
+                Printed on our own press, so every detail is yours to choose.
+              </h2>
+            </Reveal>
+
+            <div className="space-y-24 lg:space-y-32">
+              {SAJAVVAT_COLLECTIONS.map((c, i) => {
+                const flip = i % 2 === 1;
+                return (
+                  <div key={c.id} className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+                    <Reveal y={36} className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+                      <div className={`aspect-[5/4] overflow-hidden bg-paper-2 ${INK_SHADOW[c.ink]} ${flip ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}>
+                        <SmartImage src={c.image} fallback={c.fallback} alt={c.title} className="w-full h-full object-cover" />
+                      </div>
+                    </Reveal>
+                    <Reveal delay={0.1} className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+                      <span className={`inline-grid place-items-center w-12 h-12 rounded-full ${INK_BG[c.ink]} font-display font-extrabold ${c.ink === "magenta" ? "text-paper" : "text-ink"}`}>
+                        0{i + 1}
+                      </span>
+                      <h3 className="mt-6 font-display text-[clamp(2rem,3.6vw,3rem)] font-extrabold tracking-[-0.03em] leading-[1]">
+                        {c.title}
+                      </h3>
+                      <p className="mt-5 text-lg leading-relaxed text-ink/70">{c.blurb}</p>
+                      <ul className="mt-7 flex flex-wrap gap-2">
+                        {c.items.map((it) => (
+                          <li key={it} className="px-3.5 py-1.5 rounded-full bg-paper-2 text-[15px]">{it}</li>
+                        ))}
+                      </ul>
+                    </Reveal>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Gallery — drop real photos at /public/sajavvat/gallery-1.jpg … gallery-6.jpg */}
+        <section className="py-24 lg:py-28 bg-paper-2">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10">
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.2rem,5vw,4rem)]">
+                Fresh off the table.
+              </h2>
+              <a href={CONTACT.instagramSajavvat} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold hover:text-magenta transition-colors">
+                More on Instagram <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </Reveal>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+              {SAJAVVAT_GALLERY_FALLBACKS.map((fb, i) => (
+                <Reveal key={fb} delay={(i % 3) * 0.06} y={16} className="group relative aspect-square overflow-hidden bg-paper">
+                  <SmartImage
+                    src={`/sajavvat/gallery-${i + 1}.jpg`}
+                    fallback={fb}
+                    alt={`Sajavvat piece ${i + 1}`}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Bulk / corporate CTA */}
+        <section className="py-20 lg:py-24 bg-ink text-paper">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 grid lg:grid-cols-12 gap-10 items-center">
+            <Reveal className="lg:col-span-8">
+              <Slug className="text-yellow mb-4">Gifting a team? A whole guest list?</Slug>
+              <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.2rem,5vw,4rem)]">
+                Tell us the occasion, the count and the date. We&rsquo;ll handle the rest.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1} className="lg:col-span-4 flex flex-col gap-3">
+              <a
+                href={catalogueLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex justify-center items-center gap-2 h-14 px-7 rounded-full bg-yellow text-ink font-semibold text-lg hover:bg-paper transition-colors"
+              >
+                <MessageCircle className="w-5 h-5" /> WhatsApp Sajavvat
+              </a>
+              <Link
+                href="/#quote"
+                className="inline-flex justify-center items-center gap-2 h-14 px-7 rounded-full border-2 border-paper/40 font-semibold text-lg hover:border-paper transition-colors"
+              >
+                Send a job ticket <ArrowRight className="w-5 h-5" />
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }

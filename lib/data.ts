@@ -1,186 +1,190 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  CreditCard, CalendarDays, FileText, BookOpen, Monitor, Layers,
-  Sparkles, Database, Scissors,
-  Gift, Mail as MailIcon,
-} from "lucide-react";
-
-// ─── PALETTE TOKENS ────────────────────────────────────────────────
-// Two colors. Black & cream alternating. Gold only on craft moments.
-export const COLORS = {
-  bg:       "#100D08",   // warm black — sections in black
-  bgWarm:   "#1A1209",   // a touch lighter for the press card
-  cream:    "#F7F2EA",   // ivory cream — sections in cream
-  creamSoft:"#FAF7F1",
-  gold:     "#B5882A",   // foil moments + emphasis only
-  goldSoft: "#C9A45A",   // foil highlight
-  ink:      "#1A1209",
-  muted:    "#8B7355",
-  mutedAlt: "#5C4A2A",
+// ─── SITE ─────────────────────────────────────────────────────────
+export const SITE = {
+  url: "https://vishaloffset.vercel.app",
+  name: "Vishal Offset",
+  description:
+    "A three-generation offset and digital press on Ajwa Road, Vadodara. Business cards to hoardings — printed, finished and delivered under one roof since 1998.",
 };
 
-// ─── NAVIGATION ────────────────────────────────────────────────────
-// Minimum-viable nav. Four links. Portfolio reachable by scrolling home.
-export type NavLink = { label: string; href: string };
+// The four process inks. Every accent on the site is one of these.
+export type Ink = "cyan" | "magenta" | "yellow";
 
-export const NAV_LINKS: NavLink[] = [
-  { label: "Services", href: "/services"  },
-  { label: "Sajavvat", href: "/sajavvat"  },
-  { label: "Legacy",   href: "/legacy"    },
-  { label: "Contact",  href: "/#contact"  },
-];
-
-// ─── SERVICES ──────────────────────────────────────────────────────
-export type ServiceItem = {
-  num: string;
-  title: string;
-  desc: string;
-  Icon: LucideIcon;
+// Tailwind needs full class names in source, so map ink → classes here.
+export const INK_BG: Record<Ink, string> = {
+  cyan: "bg-cyan",
+  magenta: "bg-magenta",
+  yellow: "bg-yellow",
+};
+export const INK_TEXT_ON: Record<Ink, string> = {
+  cyan: "text-ink",
+  magenta: "text-paper",
+  yellow: "text-ink",
+};
+export const INK_HOVER_TINT: Record<Ink, string> = {
+  cyan: "hover:bg-cyan/25",
+  magenta: "hover:bg-magenta/15",
+  yellow: "hover:bg-yellow/50",
+};
+export const INK_SHADOW: Record<Ink, string> = {
+  cyan: "shadow-[10px_10px_0_0_var(--color-cyan)]",
+  magenta: "shadow-[10px_10px_0_0_var(--color-magenta)]",
+  yellow: "shadow-[10px_10px_0_0_var(--color-yellow)]",
 };
 
-export const SERVICES: ServiceItem[] = [
-  { num: "01", Icon: CreditCard,   title: "Business Cards",          desc: "Matte, gloss, soft-touch, foil — built to make the first impression count." },
-  { num: "02", Icon: CalendarDays, title: "Calendars",               desc: "Wall, desk, and pocket calendars on premium stocks." },
-  { num: "03", Icon: FileText,     title: "Pamphlets & Flyers",      desc: "Single and double-sided on 90–170gsm stocks." },
-  { num: "04", Icon: BookOpen,     title: "Brochures & Catalogues",  desc: "Folded brochures and perfect-bound catalogues." },
-  { num: "05", Icon: Monitor,      title: "Large Format",            desc: "Banners, standees, hoardings, flex — 4ft to 60ft." },
-  { num: "06", Icon: Layers,       title: "Vinyl & Translite",       desc: "Backlit translites, vinyl wraps, fine-art canvas." },
-  { num: "07", Icon: Sparkles,     title: "Specialty Finishes",      desc: "Gold foil, silver stamping, spot UV, embossing." },
-  { num: "08", Icon: Database,     title: "Variable Data",           desc: "Personalised mailers, invoices, certificates." },
-  { num: "09", Icon: Scissors,     title: "Post-Print Finishing",    desc: "Lamination, die-cutting, scoring, folding, binding." },
+// ─── NAVIGATION ───────────────────────────────────────────────────
+export const NAV_LINKS = [
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/#work" },
+  { label: "Sajavvat", href: "/sajavvat" },
+  { label: "Legacy", href: "/legacy" },
 ];
 
-// ─── PORTFOLIO — 6 pieces, no categories ──────────────────────────
-export type PortfolioItem = {
-  id: number;
-  title: string;
-  spec: string;
-  tone: string;
-  image: string;
+// ─── CONTACT ──────────────────────────────────────────────────────
+export const CONTACT = {
+  address1: "C-1, Sardar Estate, Road No-1,",
+  address2: "Ajwa Road, Vadodara 390 019",
+  phone1: "+91 98980 10552",
+  phone1Tel: "+919898010552",
+  phone2: "0265 256 0194",
+  phone2Tel: "+912652560194",
+  email: "vvishalooffset@gmail.com",
+  hours: "Mon–Sat · 10:30 AM – 7:00 PM",
+  whatsappNumber: "919898010552",
+  mapsUrl: "https://www.google.com/maps?q=Sardar+Estate,+Ajwa+Road,+Vadodara,+Gujarat+390019",
+  instagramPress: "https://www.instagram.com/vishal_offset/",
+  instagramSajavvat: "https://www.instagram.com/sajavvat_india/",
 };
 
-export const PORTFOLIO: PortfolioItem[] = [
-  { id: 1, title: "Gold Foil Business Cards", spec: "400gsm black · hot gold foil · matte lam",      tone: "#2A2010", image: "https://images.unsplash.com/photo-1599008633840-052c7f756385?w=900&q=80&auto=format&fit=crop" },
-  { id: 2, title: "Corporate Annual Report",   spec: "48pp · 130gsm gloss · gold foil hardcover",    tone: "#2C3340", image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=900&q=80&auto=format&fit=crop" },
-  { id: 3, title: "Silver Satin Invitations",  spec: "350gsm board · silver foil · satin · die-cut", tone: "#2A1820", image: "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=900&q=80&auto=format&fit=crop" },
-  { id: 4, title: "Tri-fold Brochure",         spec: "A4 → 3 panels · 170gsm gloss · soft-touch",    tone: "#1A2A20", image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=900&q=80&auto=format&fit=crop" },
-  { id: 5, title: "Outdoor Hoarding",          spec: "40ft × 10ft · 510gsm flex · solvent ink",      tone: "#2A1A1A", image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&q=80&auto=format&fit=crop" },
-  { id: 6, title: "Translite Backlit Panel",   spec: "3ft × 5ft · 200mic film · LED-compatible",     tone: "#201808", image: "https://images.unsplash.com/photo-1492724724894-7464c27d0ceb?w=900&q=80&auto=format&fit=crop" },
+/** Build a wa.me link with a pre-filled message. */
+export function whatsappLink(message: string): string {
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+// ─── SERVICES ─────────────────────────────────────────────────────
+export type Service = { num: string; title: string; desc: string; spec: string; ink: Ink };
+
+export const SERVICES: Service[] = [
+  { num: "01", ink: "cyan",    title: "Business Cards",          spec: "300–600 gsm · foil · spot UV · soft-touch", desc: "The first thing a client holds. We make it heavy enough to remember." },
+  { num: "02", ink: "magenta", title: "Calendars",               spec: "Wall · desk · pocket · wiro-bound",         desc: "Twelve months of your brand on someone's desk." },
+  { num: "03", ink: "yellow",  title: "Pamphlets & Flyers",      spec: "A6–A3 · 90–170 gsm · one or both sides",    desc: "Fast runs, crisp colour, ready for the event." },
+  { num: "04", ink: "cyan",    title: "Brochures & Catalogues",  spec: "Folded · saddle-stitch · perfect-bound",    desc: "Your whole story, bound properly." },
+  { num: "05", ink: "magenta", title: "Large Format",            spec: "Flex · vinyl · standees · up to 60 ft",     desc: "Hoardings and standees that read from across the road." },
+  { num: "06", ink: "yellow",  title: "Vinyl, Translite & Canvas", spec: "Backlit · wraps · fine-art canvas",       desc: "Retail displays that glow, wrap and last." },
+  { num: "07", ink: "cyan",    title: "Specialty Finishes",      spec: "Hot foil · emboss · deboss · spot UV",      desc: "The details people run their thumb over." },
+  { num: "08", ink: "magenta", title: "Variable Data",           spec: "Names · numbers · QR · runs from 1 copy",   desc: "Every copy different. Every copy right." },
+  { num: "09", ink: "yellow",  title: "Post-Print Finishing",    spec: "Lamination · die-cut · crease · binding",   desc: "Finished in-house, so nothing leaves half-done." },
 ];
 
-// ─── TESTIMONIALS — only one quote shows on home now ───────────────
-export const TESTIMONIALS = [
-  { name: "Mehul Shah",   company: "Shah Enterprises",     text: "The quality of our annual reports was outstanding — crisp printing, beautiful binding, delivered on time. Vishal Offset is our printer of choice." },
-  { name: "Priya Desai",  company: "Desai Fashion House",  text: "Eight years of consistent excellence. Their attention to colour accuracy and finishing detail is something we haven't found elsewhere in Vadodara." },
-  { name: "Anil Patel",   company: "Patel & Sons",         text: "The gold foil business cards they produced receive compliments at every client meeting. An investment that reflects the quality of our firm." },
+export const MATERIALS = ["Coated paper", "Textured stock", "Vinyl", "Flex", "Translite", "Canvas", "Silver foil", "Gold foil", "Satin"];
+
+export const EQUIPMENT = [
+  "High-speed offset press", "Multi-colour Image Runner", "Roland eco-solvent 5 ft",
+  "Auto insert folder", "Program cutter", "UV coater", "Die-cutting & creasing",
+  "Lamination", "Spiral binding", "Saddle stitching",
 ];
+
+// ─── WORK (bento gallery) ─────────────────────────────────────────
+export type WorkItem = { title: string; spec: string; image: string; span: string; ink: Ink };
+
+export const WORK: WorkItem[] = [
+  { title: "Gold foil business cards", spec: "400 gsm black · hot foil", ink: "yellow",  span: "md:col-span-2 md:row-span-2", image: "https://images.unsplash.com/photo-1599008633840-052c7f756385?w=1200&q=80&auto=format&fit=crop" },
+  { title: "Corporate annual report",  spec: "48 pp · foil hardcover",   ink: "cyan",    span: "",                            image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80&auto=format&fit=crop" },
+  { title: "Wedding invitation suite", spec: "350 gsm · silver foil",    ink: "magenta", span: "",                            image: "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80&auto=format&fit=crop" },
+  { title: "Tri-fold brochure",        spec: "170 gsm · soft-touch",     ink: "cyan",    span: "",                            image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80&auto=format&fit=crop" },
+  { title: "Backlit translite",        spec: "200 mic film · LED",       ink: "yellow",  span: "",                            image: "https://images.unsplash.com/photo-1492724724894-7464c27d0ceb?w=800&q=80&auto=format&fit=crop" },
+  // Last tile spans the full row — a panoramic slot suits a hoarding.
+  { title: "Outdoor hoarding",         spec: "40 × 10 ft · flex",        ink: "magenta", span: "col-span-2 md:col-span-4",    image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1800&q=80&auto=format&fit=crop" },
+];
+
+export const TESTIMONIAL = {
+  text: "Eight years in, and they still catch colour issues before we do. We don't send print anywhere else.",
+  name: "Priya Desai",
+  company: "Desai Fashion House",
+};
 
 // ─── SAJAVVAT ─────────────────────────────────────────────────────
 export const SAJAVVAT = {
   name: "Sajavvat",
-  tagline: "A creative wing of Vishal Offset",
-  short: "Custom envelopes, decor, and gifting — printed for the moments that deserve it.",
-  occasions: ["Weddings", "Birthdays", "Corporate", "Hampers"],
+  tagline: "The creative wing of Vishal Offset",
+  promise: "Gifting that doesn't look like everyone else's.",
+  intro:
+    "Custom envelopes, festive decor and hampers — designed in Vadodara and printed on our own press, for the days worth dressing up.",
+  handle: "@sajavvat_india",
+  seasons: ["Ganesh Chaturthi", "Navratri", "Diwali", "Wedding season", "Year-end gifting", "Birthdays"],
 };
 
-export type SajavvatCategory = {
+export type SajavvatCollection = {
   id: string;
   title: string;
   blurb: string;
-  Icon: LucideIcon;
-  image: string;
-  tone: string;
+  items: string[];
+  image: string;    // drop a real photo at this path to replace the fallback
+  fallback: string;
+  ink: Ink;
 };
 
-export const SAJAVVAT_CATEGORIES: SajavvatCategory[] = [
+export const SAJAVVAT_COLLECTIONS: SajavvatCollection[] = [
   {
-    id: "envelopes",
-    title: "Custom Envelopes",
-    blurb: "Foil-stamped, embossed, wax-sealed. Personalised to the occasion they carry.",
-    Icon: MailIcon,
-    image: "/sajavvat/envelopes.jpg",
-    tone: "#2A1A1A",
+    id: "stationery",
+    title: "Envelopes & Event Stationery",
+    blurb: "Passport-style invites for destination weddings, scallop-edged notes on textured stock, and envelopes made to match.",
+    items: ["Custom envelopes", "Destination invites", "Scallop notes", "Place cards"],
+    image: "/sajavvat/stationery.jpg",
+    fallback: "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=1200&q=80&auto=format&fit=crop",
+    ink: "cyan",
   },
   {
     id: "decor",
-    title: "Decor Pieces",
-    blurb: "Signage, table-numbers, place-cards, monograms — printed to hold up to the camera.",
-    Icon: Sparkles,
+    title: "Festive Decor",
+    blurb: "Rangoli, reimagined as ready-to-place printed pieces. Ganpati danglers in jasud and swastik motifs. Festive corners, sorted.",
+    items: ["Decorative rangoli", "Ganpati danglers", "Toran & corners", "DIY kits"],
     image: "/sajavvat/decor.jpg",
-    tone: "#2A2010",
+    fallback: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=80&auto=format&fit=crop",
+    ink: "magenta",
   },
   {
     id: "gifting",
-    title: "Gifting",
-    blurb: "Hampers, gift packs, rigid presentation boxes. The unboxing is part of the gift.",
-    Icon: Gift,
+    title: "Hampers & Gifting",
+    blurb: "Diwali hamper collections, collapsible hamper bags and custom boxes — for your team, your clients and your family.",
+    items: ["Diwali hampers", "Collapsible bags", "Corporate gifting", "Custom boxes"],
     image: "/sajavvat/gifting.jpg",
-    tone: "#1E1E32",
+    fallback: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1200&q=80&auto=format&fit=crop",
+    ink: "yellow",
   },
 ];
 
-// ─── MATERIALS & EQUIPMENT (proof-of-capacity strips on /services) ─
-export const MATERIALS = [
-  "Vinyl", "Translite", "Canvas", "Coated Paper", "Flex",
-  "Silver Foil", "Gold Foil", "Satin",
+export const SAJAVVAT_GALLERY_FALLBACKS = [
+  "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&q=80&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&q=80&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800&q=80&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1591348278863-a8fb3887e2aa?w=800&q=80&auto=format&fit=crop",
 ];
 
-export const EQUIPMENT = [
-  "Roland Eco-Solvent 5ft",
-  "Multi-Colour Image Runner",
-  "High-Speed Offset",
-  "Auto Insert Folder",
-  "Program Cutter",
-  "UV Coater",
-  "Die Cutting",
-  "Lamination",
-  "Spiral Binding",
-  "Saddle Stitching",
-  "Digital Wide-Format",
-];
+// ─── LEGACY ───────────────────────────────────────────────────────
+export type FamilyMember = { initial: string; name: string; role: string; bio: string; ink: Ink };
 
-// ─── LEGACY / THREE GENERATIONS ───────────────────────────────────
-export type TeamMember = {
-  initials: string;
-  name: string;
-  role: string;
-  generation: string;
-  bio: string;
-};
-
-export const TEAM: TeamMember[] = [
+export const FAMILY: FamilyMember[] = [
   {
-    initials: "JN",
+    initial: "J",
     name: "Jaisingh Nimbalkar",
-    role: "Co-Founder · First Generation",
-    generation: "1st Generation",
-    bio: "Co-founded the press in 1998 with his son Vishal. The discipline he set on the press floor still runs the press today.",
+    role: "Co-founder · First generation",
+    bio: "Set up the press with his son in 1998. The patience and precision he brought to the floor still set the standard.",
+    ink: "cyan",
   },
   {
-    initials: "VN",
+    initial: "V",
     name: "Mr. Vishal Nimbalkar",
-    role: "Co-Founder & Master Printer · Second Generation",
-    generation: "2nd Generation",
-    bio: "Co-founded in 1998 with his father Jaisingh. Still personally inspects every premium run and oversees every aspect — from the first proof to the final dispatch.",
+    role: "Co-founder & master printer · Second generation",
+    bio: "Has run the press since day one. Still checks every premium run himself, from first proof to final dispatch.",
+    ink: "magenta",
   },
   {
-    initials: "DN",
+    initial: "D",
     name: "Durva Nimbalkar",
-    role: "Third Generation",
-    generation: "3rd Generation",
-    bio: "The third generation now joining the press — carrying the craft forward and leading Sajavvat, the creative wing.",
+    role: "Third generation",
+    bio: "Carrying the craft forward — and the creative mind behind Sajavvat, the press's wing for envelopes, decor and gifting.",
+    ink: "yellow",
   },
 ];
-
-// ─── CONTACT INFO ─────────────────────────────────────────────────
-export const CONTACT = {
-  address1: "C-1, Sardar Estate, Road No-1,",
-  address2: "Ajwa Road, Baroda – 390 019",
-  phone1:   "+91 98980 10552",
-  phone2:   "0265-2560194",
-  email:    "vvishalooffset@gmail.com",
-  hours:    "Mon–Sat: 10:30 AM – 7:00 PM",
-  hoursAlt: "Closed Sundays",
-  mapsQuery: "Sardar Estate, Ajwa Road, Vadodara, Gujarat 390019",
-  whatsapp: "https://wa.me/919898010552",
-};
