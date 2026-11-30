@@ -55,7 +55,7 @@ const jsonLd = {
   description: SITE.description,
   telephone: CONTACT.phone1Tel,
   email: CONTACT.email,
-  foundingDate: "1998",
+  foundingDate: "1983",
   openingHours: "Mo-Sa 10:30-19:00",
   address: {
     "@type": "PostalAddress",

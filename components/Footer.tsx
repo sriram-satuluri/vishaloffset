@@ -95,7 +95,7 @@ export default function Footer() {
           <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <Logo tone="paper" />
             <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/45">
-              <RegMark className="w-3.5 h-3.5" /> © {year} Vishal Offset · Printed in Vadodara since 1998
+              <RegMark className="w-3.5 h-3.5" /> © {year} Vishal Offset · Printed in Vadodara since 1983
             </p>
           </div>
         </div>

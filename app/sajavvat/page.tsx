@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import SmartImage from "@/components/SmartImage";
 import { Slug } from "@/components/Print";
 import {
-  CONTACT, INK_BG, INK_SHADOW, SAJAVVAT, SAJAVVAT_COLLECTIONS, SAJAVVAT_GALLERY_FALLBACKS, whatsappLink,
+  CONTACT, INK_BG, INK_SHADOW, SAJAVVAT, SAJAVVAT_COLLECTIONS, SAJAVVAT_GALLERY, whatsappLink,
 } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -91,12 +91,12 @@ export default function SajavvatPage() {
                 const flip = i % 2 === 1;
                 return (
                   <div key={c.id} className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-                    <Reveal y={36} className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-                      <div className={`aspect-[5/4] overflow-hidden bg-paper-2 ${INK_SHADOW[c.ink]} ${flip ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}>
-                        <SmartImage src={c.image} fallback={c.fallback} alt={c.title} className="w-full h-full object-cover" />
+                    <Reveal y={36} className={`lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}>
+                      <div className={`aspect-[4/5] max-w-md mx-auto overflow-hidden bg-paper-2 ${INK_SHADOW[c.ink]} ${flip ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}>
+                        <SmartImage src={c.image.src} alt={c.image.alt} className="w-full h-full object-cover" />
                       </div>
                     </Reveal>
-                    <Reveal delay={0.1} className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+                    <Reveal delay={0.1} className={`lg:col-span-6 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-7"}`}>
                       <span className={`inline-grid place-items-center w-12 h-12 rounded-full ${INK_BG[c.ink]} font-display font-extrabold ${c.ink === "magenta" ? "text-paper" : "text-ink"}`}>
                         0{i + 1}
                       </span>
@@ -117,7 +117,7 @@ export default function SajavvatPage() {
           </div>
         </section>
 
-        {/* Gallery — drop real photos at /public/sajavvat/gallery-1.jpg … gallery-6.jpg */}
+        {/* Gallery — photos from @sajavvat_india */}
         <section className="py-24 lg:py-28 bg-paper-2">
           <div className="max-w-7xl mx-auto px-5 lg:px-10">
             <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -129,12 +129,11 @@ export default function SajavvatPage() {
               </a>
             </Reveal>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-              {SAJAVVAT_GALLERY_FALLBACKS.map((fb, i) => (
-                <Reveal key={fb} delay={(i % 3) * 0.06} y={16} className="group relative aspect-square overflow-hidden bg-paper">
+              {SAJAVVAT_GALLERY.map((photo, i) => (
+                <Reveal key={photo.src} delay={(i % 3) * 0.06} y={16} className="group relative aspect-square overflow-hidden bg-paper">
                   <SmartImage
-                    src={`/sajavvat/gallery-${i + 1}.jpg`}
-                    fallback={fb}
-                    alt={`Sajavvat piece ${i + 1}`}
+                    src={photo.src}
+                    alt={photo.alt}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </Reveal>

@@ -8,8 +8,8 @@ import SmartImage from "@/components/SmartImage";
 import JobTicket from "@/components/JobTicket";
 import { ColorBar, CropMarks, InkVenn, RegMark, Slug } from "@/components/Print";
 import {
-  CONTACT, FAMILY, INK_BG, INK_HOVER_TINT, INK_SHADOW, SAJAVVAT, SAJAVVAT_COLLECTIONS,
-  SERVICES, TESTIMONIAL, WORK, whatsappLink,
+  CONTACT, FAMILY, HERO_PROOFS, INK_BG, INK_HOVER_TINT, INK_SHADOW, SAJAVVAT, SAJAVVAT_COLLECTIONS,
+  SAJAVVAT_FEATURE, SERVICES, TESTIMONIAL, WORK, whatsappLink,
 } from "@/lib/data";
 
 export default function HomePage() {
@@ -27,7 +27,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-7 relative">
               <Slug className="text-ink/55 mb-8 flex items-center gap-2">
-                <RegMark className="w-3.5 h-3.5" /> Offset & digital press · Vadodara · Est. 1998
+                <RegMark className="w-3.5 h-3.5" /> Offset & digital press · Vadodara · Est. 1983
               </Slug>
 
               <RegistrationHeadline
@@ -61,17 +61,17 @@ export default function HomePage() {
             <div className="lg:col-span-5 relative h-[380px] sm:h-[460px] hidden md:block">
               <Reveal delay={0.4} y={40} className="absolute right-6 top-0 w-[62%] rotate-[5deg]">
                 <div className={`aspect-[4/5] overflow-hidden bg-paper-2 ${INK_SHADOW.magenta}`}>
-                  <SmartImage src={WORK[2].image} alt="Wedding invitation suite" className="w-full h-full object-cover" />
+                  <SmartImage src={HERO_PROOFS[0].photo.src} alt={HERO_PROOFS[0].photo.alt} className="w-full h-full object-cover" />
                 </div>
               </Reveal>
               <Reveal delay={0.55} y={40} className="absolute left-0 top-24 w-[58%] -rotate-[6deg]">
                 <div className={`aspect-[4/3] overflow-hidden bg-paper-2 ${INK_SHADOW.cyan}`}>
-                  <SmartImage src={WORK[0].image} alt="Gold foil business cards" className="w-full h-full object-cover" />
+                  <SmartImage src={HERO_PROOFS[1].photo.src} alt={HERO_PROOFS[1].photo.alt} className="w-full h-full object-cover" />
                 </div>
               </Reveal>
               <Reveal delay={0.7} y={40} className="absolute right-12 bottom-0 w-[46%] rotate-[2deg]">
                 <div className={`aspect-square overflow-hidden bg-paper-2 ${INK_SHADOW.yellow}`}>
-                  <SmartImage src={SAJAVVAT_COLLECTIONS[2].fallback} alt="Sajavvat gift hamper" className="w-full h-full object-cover" />
+                  <SmartImage src={HERO_PROOFS[2].photo.src} alt={HERO_PROOFS[2].photo.alt} className="w-full h-full object-cover" />
                 </div>
               </Reveal>
             </div>
@@ -81,9 +81,9 @@ export default function HomePage() {
           <div className="relative border-t border-ink/15">
             <div className="max-w-7xl mx-auto px-5 lg:px-10 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                ["1998", "Founded on Ajwa Road"],
+                ["1983", "Founded on Ajwa Road"],
+                ["40+", "Years of printing"],
                 ["3", "Generations at the press"],
-                ["9", "Print services in-house"],
                 ["1 day", "Quote turnaround"],
               ].map(([n, l]) => (
                 <div key={l} className="flex items-baseline gap-3">
@@ -140,9 +140,9 @@ export default function HomePage() {
               </h2>
             </Reveal>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] md:auto-rows-[230px] gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {WORK.map((w, i) => (
-                <Reveal key={w.title} delay={(i % 4) * 0.06} className={`${w.span} group relative overflow-hidden bg-paper/5`}>
+                <Reveal key={w.title} delay={(i % 4) * 0.06} className="group relative aspect-[4/5] overflow-hidden bg-paper/5">
                   <SmartImage src={w.image} alt={w.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div aria-hidden className={`absolute inset-0 ${INK_BG[w.ink]} mix-blend-multiply opacity-0 group-hover:opacity-70 transition-opacity duration-500`} />
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-ink/85 to-transparent">
@@ -193,12 +193,12 @@ export default function HomePage() {
             <div className="lg:col-span-6 relative h-[420px] sm:h-[500px]">
               <Reveal y={40} className="absolute left-0 top-0 w-[62%] -rotate-[4deg]">
                 <div className="aspect-[4/5] overflow-hidden shadow-[12px_12px_0_0_var(--color-yellow)]">
-                  <SmartImage src={SAJAVVAT_COLLECTIONS[1].image} fallback={SAJAVVAT_COLLECTIONS[1].fallback} alt="Sajavvat festive decor" className="w-full h-full object-cover" />
+                  <SmartImage src={SAJAVVAT_FEATURE.src} alt={SAJAVVAT_FEATURE.alt} className="w-full h-full object-cover" />
                 </div>
               </Reveal>
               <Reveal delay={0.15} y={40} className="absolute right-0 bottom-0 w-[52%] rotate-[5deg]">
                 <div className="aspect-square overflow-hidden shadow-[12px_12px_0_0_var(--color-ink)]">
-                  <SmartImage src={SAJAVVAT_COLLECTIONS[0].image} fallback={SAJAVVAT_COLLECTIONS[0].fallback} alt="Sajavvat event stationery" className="w-full h-full object-cover" />
+                  <SmartImage src={SAJAVVAT_COLLECTIONS[0].image.src} alt={SAJAVVAT_COLLECTIONS[0].image.alt} className="w-full h-full object-cover" />
                 </div>
               </Reveal>
             </div>
@@ -230,7 +230,7 @@ export default function HomePage() {
                 One press.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-ink/70 max-w-xl">
-                In 1998, Mr. Vishal Nimbalkar and his father Jaisingh started the press together. Today
+                In 1983, Mr. Vishal Nimbalkar and his father Jaisingh started the press together. Today
                 the third generation, Durva, has joined — and the standard set on day one hasn&rsquo;t moved.
               </p>
               <Link href="/legacy" className="mt-8 inline-flex items-center gap-2 font-semibold text-lg hover:text-magenta transition-colors">

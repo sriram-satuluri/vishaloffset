@@ -6,7 +6,7 @@ import type { NextConfig } from "next";
  * CSP notes:
  * - script-src needs 'unsafe-inline' for Next.js's static bootstrap scripts.
  * - style-src needs 'unsafe-inline' for inline styles (framer-motion + JSX style props).
- * - img-src allows Unsplash placeholders; drop that origin once real photos replace them.
+ * - img-src is local-only: every photo is self-hosted under /public/images.
  * - frame-src allows only the OpenStreetMap embed in the footer.
  * - frame-ancestors 'none' prevents this site being embedded (clickjacking).
  */
@@ -17,7 +17,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https://images.unsplash.com data:",
+  "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
   "frame-src https://www.openstreetmap.org",

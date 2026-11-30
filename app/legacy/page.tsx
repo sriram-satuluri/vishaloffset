@@ -12,7 +12,7 @@ import { FAMILY, INK_BG } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Our Legacy — Three Generations of Printing",
   description:
-    "Vishal Offset was co-founded in 1998 by Mr. Vishal Nimbalkar and his father Jaisingh Nimbalkar. Today the third generation, Durva, has joined the press.",
+    "Vishal Offset was co-founded in 1983 by Mr. Vishal Nimbalkar and his father Jaisingh Nimbalkar. Today the third generation, Durva, has joined the press.",
   alternates: { canonical: "/legacy" },
 };
 
@@ -29,7 +29,7 @@ export default function LegacyPage() {
             <CropMarks />
             <div className="lg:col-span-7">
               <Slug className="text-ink/55 mb-8 flex items-center gap-2">
-                <RegMark className="w-3.5 h-3.5" /> Our legacy · Since 1998
+                <RegMark className="w-3.5 h-3.5" /> Our legacy · Since 1983
               </Slug>
               <RegistrationHeadline
                 text={"Three generations.\nOne press."}
@@ -53,14 +53,14 @@ export default function LegacyPage() {
           <div className="max-w-3xl mx-auto px-5 lg:px-10 space-y-8">
             <Reveal>
               <p className="font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold tracking-tight leading-[1.25]">
-                In 1998, a father and son set up a press together on Ajwa Road —{" "}
+                In 1983, a father and son set up a press together on Ajwa Road —{" "}
                 <span className={ink.J}>Jaisingh</span> and <span className={ink.V}>Vishal Nimbalkar</span>, side by
                 side at the same machine.
               </p>
             </Reveal>
             <Reveal>
               <p className="text-lg leading-relaxed text-ink/75">
-                Twenty-five years on, Mr. Vishal Nimbalkar still checks every premium run himself and walks the
+                More than forty years on, Mr. Vishal Nimbalkar still checks every premium run himself and walks the
                 floor at the start and end of each day. The machines have changed. The standard he and his father
                 set on day one hasn&rsquo;t.
               </p>
@@ -82,8 +82,8 @@ export default function LegacyPage() {
         <section>
           <Reveal className="relative h-[46vh] min-h-[320px] overflow-hidden">
             <SmartImage
-              src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?w=1800&q=80&auto=format&fit=crop"
-              alt="On the press floor"
+              src="/images/press/legacy-band.webp"
+              alt="The offset presses on the Ajwa Road floor"
               className="absolute inset-0 w-full h-full object-cover"
             />
             <div aria-hidden className="absolute inset-0 bg-cyan mix-blend-multiply opacity-40" />

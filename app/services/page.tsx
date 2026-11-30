@@ -6,7 +6,8 @@ import Footer from "@/components/Footer";
 import RegistrationHeadline from "@/components/RegistrationHeadline";
 import Reveal from "@/components/Reveal";
 import { ColorBar, CropMarks, RegMark, Slug } from "@/components/Print";
-import { EQUIPMENT, INK_BG, MATERIALS, SERVICES } from "@/lib/data";
+import SmartImage from "@/components/SmartImage";
+import { EQUIPMENT, INK_BG, MATERIALS, PRESS_FLOOR, SERVICES } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Printing Services",
@@ -69,6 +70,21 @@ export default function ServicesPage() {
 
         {/* Stocks + floor */}
         <section className="py-24 lg:py-28 bg-ink text-paper">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 mb-20">
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.2rem,5vw,4rem)]">
+                From the press floor.
+              </h2>
+              <p className="text-paper/60 max-w-sm">Every job on this site was printed, cut and finished here, on Ajwa Road.</p>
+            </Reveal>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+              {PRESS_FLOOR.map((p, i) => (
+                <Reveal key={p.src} delay={(i % 6) * 0.05} y={16} className="group relative aspect-[4/5] overflow-hidden bg-paper/5">
+                  <SmartImage src={p.src} alt={p.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </Reveal>
+              ))}
+            </div>
+          </div>
           <div className="max-w-7xl mx-auto px-5 lg:px-10 grid lg:grid-cols-2 gap-16">
             <Reveal>
               <Slug className="text-cyan mb-4">We print on</Slug>
