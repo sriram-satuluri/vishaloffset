@@ -106,7 +106,7 @@ export const VERTICALS: Vertical[] = [
     title: "Commercial Printing & Packaging",
     lede: "Offset and digital printing for the labels, inserts, collateral and boxes a business runs on.",
     applications: ["Offset & digital printing", "Labels & stickers", "Pharma inserts", "Brochures, catalogues & flyers", "Cartons & premium boxes"],
-    image: { src: "/images/press/work-drawer-box.webp", alt: "Premium rigid drawer box printed for Ampaero" },
+    image: { src: "/images/press/floor-press-run.webp", alt: "Printed sheets running off the offset press" },
     ink: "cyan",
   },
   {
@@ -143,7 +143,7 @@ export const PROJECTS: Project[] = [
   // Printing & packaging
   { title: "Gold-foil premium boxes", context: "Foil and digital printing", client: "Anahata Organic", vertical: "printing", image: "/images/press/work-gold-foil-card.webp", ink: "yellow" },
   { title: "Agarbatti boxes on recyclable kraft", context: "Gold foil on brown paper", client: "Anahata", vertical: "printing", image: "/images/press/pp-agarbatti-boxes.webp", ink: "cyan" },
-  { title: "Rigid drawer box", context: "Premium skincare packaging", client: "Ampaero", vertical: "printing", image: "/images/press/work-drawer-box.webp", ink: "magenta" },
+  { title: "Rigid drawer box", context: "Premium skincare packaging", vertical: "printing", image: "/images/press/work-drawer-box.webp", ink: "magenta" },
   { title: "Custom sticker sheets", context: "Die-cut labels", vertical: "printing", image: "/images/press/work-stickers.webp", ink: "yellow" },
   { title: "Booklets, pinned and bound", context: "Printing and finishing", vertical: "printing", image: "/images/press/work-booklets.webp", ink: "cyan" },
   { title: "Hospital file printing", context: "High-volume offset run", vertical: "printing", image: "/images/press/work-file-printing.webp", ink: "magenta" },
