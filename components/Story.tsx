@@ -4,7 +4,7 @@ import RegistrationHeadline from "@/components/RegistrationHeadline";
 import Reveal from "@/components/Reveal";
 import SmartImage from "@/components/SmartImage";
 import { ColorBar, CropMarks, RegMark, Slug } from "@/components/Print";
-import { BRAND_LINE, INK_BG, type Faq, type Project } from "@/lib/data";
+import { BRAND_LINE, CLIENTS, INK_BG, type Faq, type Project } from "@/lib/data";
 
 /** Page opener: brand line, printed-in-register headline, one-paragraph lede. */
 export function PageHero({ eyebrow, title, lede, children }: { eyebrow: string; title: string; lede: string; children?: React.ReactNode }) {
@@ -39,7 +39,7 @@ export function BrandLine({ tone = "ink" }: { tone?: "ink" | "paper" }) {
   );
 }
 
-/** A real job: photo, title, context and — where known — the client. */
+/** A real job: photo, title and context. Brands are never named here — see ClientList. */
 export function ProjectTile({ p, dark = false }: { p: Project; dark?: boolean }) {
   return (
     <figure className="group">
@@ -50,11 +50,28 @@ export function ProjectTile({ p, dark = false }: { p: Project; dark?: boolean })
       <figcaption className="mt-3">
         <p className="font-display font-bold leading-tight">{p.title}</p>
         <p className={`mt-1 font-mono text-[10px] uppercase tracking-[0.14em] ${dark ? "text-paper/55" : "text-ink/55"}`}>
-          {p.client ? <span className={dark ? "text-yellow" : "text-magenta"}>{p.client} · </span> : null}
           {p.context}
         </p>
       </figcaption>
     </figure>
+  );
+}
+
+/** The one place brand names appear: a plain typeset list, no logos. */
+export function ClientList({ heading = "Some of the brands we've printed for" }: { heading?: string }) {
+  return (
+    <div className="border-t-2 border-ink pt-6">
+      <Slug className="text-ink/55 mb-4">{heading}</Slug>
+      <ul className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
+        {CLIENTS.map((c, i) => (
+          <li key={c} className="flex items-baseline gap-8 font-display text-xl lg:text-2xl font-bold tracking-tight">
+            {c}
+            {i < CLIENTS.length - 1 ? <span aria-hidden className="text-magenta text-base">✦</span> : null}
+          </li>
+        ))}
+        <li className="font-serif italic text-xl lg:text-2xl text-ink/55">and many more</li>
+      </ul>
+    </div>
   );
 }
 

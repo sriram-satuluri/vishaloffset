@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import { EnquireBand, PageHero, ProjectTile } from "@/components/Story";
+import { ClientList, EnquireBand, PageHero, ProjectTile } from "@/components/Story";
 import { Slug } from "@/components/Print";
 import { BRAND_LINE, INK_TEXT, PROJECTS, VERTICALS } from "@/lib/data";
 
@@ -53,6 +53,14 @@ export default function WorkPage() {
             </section>
           );
         })}
+
+        <section className="pb-24 lg:pb-28">
+          <div className="max-w-7xl mx-auto px-5 lg:px-10">
+            <Reveal>
+              <ClientList heading="Our clients" />
+            </Reveal>
+          </div>
+        </section>
 
         <EnquireBand heading="Want your project on this page?" />
       </main>

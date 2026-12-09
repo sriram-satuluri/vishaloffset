@@ -35,7 +35,8 @@ Menu: Home · About Us · Printing & Packaging · Large Format & Signage · Our 
 ## Rules of evidence
 
 - Real work only — every photo comes from @vishal_offset or @sajavvat_india.
-- Name a client only where the client is visible on the work or named in the press's own post.
+- Brand names appear only in the clients list (`CLIENTS` in `lib/data.ts`) — never in project titles, captions,
+  alt text or page copy. A brand's name or logo showing inside a photo is fine: it's our work.
 - Factual claims (minimum orders, materials, machine capability) only where the press has published them.
 - Testimonials only when genuine and attributed — none are shown until the business supplies some.
 

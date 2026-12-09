@@ -96,7 +96,7 @@ export const VERTICALS: Vertical[] = [
     title: "Digital & Large Format Printing",
     lede: "Backdrops, branding and signage for any space or setup — printed big and made to stand out.",
     applications: ["Event & stage backdrops", "Mall & retail branding", "Exhibition & stall graphics", "Hoardings, flex & backlit", "Indoor & outdoor signage", "Window, wall & floor graphics"],
-    image: { src: "/images/press/lf-shoppers-launch.webp", alt: "New-launch vinyl branding at a Shoppers Stop store" },
+    image: { src: "/images/press/lf-shoppers-launch.webp", alt: "New-launch vinyl branding at a department store" },
     ink: "magenta",
   },
   {
@@ -106,7 +106,7 @@ export const VERTICALS: Vertical[] = [
     title: "Commercial Printing & Packaging",
     lede: "Offset and digital printing for the labels, inserts, collateral and boxes a business runs on.",
     applications: ["Offset & digital printing", "Labels & stickers", "Pharma inserts", "Brochures, catalogues & flyers", "Cartons & premium boxes"],
-    image: { src: "/images/press/floor-press-run.webp", alt: "Printed sheets running off the offset press" },
+    image: { src: "/images/press/work-drawer-box.webp", alt: "Premium rigid drawer box with a printed insert card" },
     ink: "cyan",
   },
   {
@@ -125,37 +125,42 @@ export const VERTICALS: Vertical[] = [
 export type Project = {
   title: string;
   context: string;
-  client?: string; // only where the client is visible on the work or named in the post
+  featured?: boolean; // shown in "Selected work" on the home page
   vertical: Vertical["id"];
   image: string;
   ink: Ink;
 };
 
+// Brand rule: never name a brand in captions, titles or copy. Brands appear only in CLIENTS below.
+// A brand's name or logo showing inside a photo is fine — it's our work.
 export const PROJECTS: Project[] = [
   // Large format
-  { title: "Festive entrance branding", context: "Shopping mall entrance gate", client: "Intune", vertical: "large-format", image: "/images/press/work-mall-hoarding.webp", ink: "magenta" },
-  { title: "New-launch vinyl branding", context: "Store launch, Shoppers Stop", vertical: "large-format", image: "/images/press/lf-shoppers-launch.webp", ink: "cyan" },
+  { title: "Festive entrance branding", context: "Shopping mall entrance gate", featured: true, vertical: "large-format", image: "/images/press/work-mall-hoarding.webp", ink: "magenta" },
+  { title: "New-launch vinyl branding", context: "Department store launch", vertical: "large-format", image: "/images/press/lf-shoppers-launch.webp", ink: "cyan" },
   { title: "Illustrated cut-out display", context: "Printed and mounted standee", vertical: "large-format", image: "/images/press/lf-cutout-display.webp", ink: "yellow" },
-  { title: "Modak Fest in-store display", context: "Festive POS cut-out", client: "Jagdish", vertical: "large-format", image: "/images/press/work-modak-display.webp", ink: "magenta" },
+  { title: "Festive in-store display", context: "Point-of-sale cut-out", featured: true, vertical: "large-format", image: "/images/press/work-modak-display.webp", ink: "magenta" },
   { title: "Retail display box", context: "Point-of-sale display", vertical: "large-format", image: "/images/press/work-display-box.webp", ink: "cyan" },
   { title: "Floor vinyl graphics", context: "Retail and mall floors", vertical: "large-format", image: "/images/press/lf-floor-vinyl.webp", ink: "yellow" },
   { title: "Push / pull door vinyl", context: "Premium vinyl signage", vertical: "large-format", image: "/images/press/lf-door-vinyl.webp", ink: "magenta" },
   // Printing & packaging
-  { title: "Gold-foil premium boxes", context: "Foil and digital printing", client: "Anahata Organic", vertical: "printing", image: "/images/press/work-gold-foil-card.webp", ink: "yellow" },
-  { title: "Agarbatti boxes on recyclable kraft", context: "Gold foil on brown paper", client: "Anahata", vertical: "printing", image: "/images/press/pp-agarbatti-boxes.webp", ink: "cyan" },
-  { title: "Rigid drawer box", context: "Premium skincare packaging", vertical: "printing", image: "/images/press/work-drawer-box.webp", ink: "magenta" },
+  { title: "Gold-foil premium boxes", context: "Foil and digital printing", featured: true, vertical: "printing", image: "/images/press/work-gold-foil-card.webp", ink: "yellow" },
+  { title: "Agarbatti boxes on recyclable kraft", context: "Gold foil on brown paper", vertical: "printing", image: "/images/press/pp-agarbatti-boxes.webp", ink: "cyan" },
+  { title: "Rigid drawer box", context: "Premium skincare packaging", featured: true, vertical: "printing", image: "/images/press/work-drawer-box.webp", ink: "magenta" },
   { title: "Custom sticker sheets", context: "Die-cut labels", vertical: "printing", image: "/images/press/work-stickers.webp", ink: "yellow" },
   { title: "Booklets, pinned and bound", context: "Printing and finishing", vertical: "printing", image: "/images/press/work-booklets.webp", ink: "cyan" },
   { title: "Hospital file printing", context: "High-volume offset run", vertical: "printing", image: "/images/press/work-file-printing.webp", ink: "magenta" },
   // Sajavvat
-  { title: "Conversation Passport", context: "Event stationery", client: "The No Full Stop Club × Gallery White", vertical: "sajavvat", image: "/images/sajavvat/conversation-passport.webp", ink: "yellow" },
+  { title: "Event conversation passports", context: "Event stationery", featured: true, vertical: "sajavvat", image: "/images/sajavvat/conversation-passport.webp", ink: "yellow" },
   { title: "Destination wedding invitations", context: "Passport-style stationery", vertical: "sajavvat", image: "/images/sajavvat/stationery.webp", ink: "cyan" },
   { title: "Peacock Ganpati decor", context: "Celebration essentials", vertical: "sajavvat", image: "/images/sajavvat/decor.webp", ink: "magenta" },
   { title: "Curated Diwali hamper", context: "Festive gifting", vertical: "sajavvat", image: "/images/sajavvat/gifting.webp", ink: "yellow" },
 ];
 
-/** Projects with a named client — used as "selected work" evidence on the home page. */
-export const SELECTED_WORK = PROJECTS.filter((p) => p.client);
+/** A spread across all three business lines for the home page. */
+export const SELECTED_WORK = PROJECTS.filter((p) => p.featured);
+
+/** Brands we've worked with — the one place brand names appear. Owner to extend. */
+export const CLIENTS = ["Ampaero", "Anahata Organic", "Gallery White", "Intune", "Jagdish", "The No Full Stop Club"];
 
 // ─── LARGE FORMAT & SIGNAGE PAGE ──────────────────────────────────
 export type Application = { title: string; desc: string };

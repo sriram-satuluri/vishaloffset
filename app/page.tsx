@@ -6,7 +6,7 @@ import RegistrationHeadline from "@/components/RegistrationHeadline";
 import Reveal from "@/components/Reveal";
 import SmartImage from "@/components/SmartImage";
 import JobTicket from "@/components/JobTicket";
-import { ProjectTile } from "@/components/Story";
+import { ClientList, ProjectTile } from "@/components/Story";
 import { ColorBar, CropMarks, InkVenn, RegMark, Slug } from "@/components/Print";
 import {
   BRAND_LINE, FAMILY, HERO_COMPOSITION, INK_BG, INK_SHADOW, INK_TEXT, LEGACY_PILLARS, PROJECTS, PROMISE,
@@ -317,6 +317,9 @@ export default function HomePage() {
                 </Reveal>
               ))}
             </div>
+            <Reveal className="mt-16">
+              <ClientList />
+            </Reveal>
           </div>
         </section>
 
