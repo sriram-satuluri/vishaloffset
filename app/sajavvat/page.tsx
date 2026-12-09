@@ -80,7 +80,7 @@ export default function SajavvatPage() {
         <section className="py-24 lg:py-32">
           <div className="max-w-7xl mx-auto px-5 lg:px-10">
             <Reveal className="mb-16 lg:mb-24 max-w-3xl">
-              <Slug className="text-magenta mb-4">Three collections</Slug>
+              <Slug className="text-magenta mb-4">What Sajavvat makes</Slug>
               <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.4rem,5.5vw,4.5rem)]">
                 Printed on our own press, so every detail is yours to choose.
               </h2>
@@ -161,7 +161,7 @@ export default function SajavvatPage() {
                 <MessageCircle className="w-5 h-5" /> WhatsApp Sajavvat
               </a>
               <Link
-                href="/#quote"
+                href="/contact"
                 className="inline-flex justify-center items-center gap-2 h-14 px-7 rounded-full border-2 border-paper/40 font-semibold text-lg hover:border-paper transition-colors"
               >
                 Send a job ticket <ArrowRight className="w-5 h-5" />

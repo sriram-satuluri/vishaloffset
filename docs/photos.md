@@ -27,6 +27,13 @@ sharpened and saved as WebP under `public/images/`.
 | `sajavvat/ganesh-rangoli.webp` | sajavvat_india /reel/Dc_HW5RMKpt | Home · Sajavvat block |
 | `sajavvat/gallery-1…6.webp` | sajavvat_india posts | Sajavvat gallery |
 
+| `press/lf-*.webp` (cut-out display, Shoppers Stop launch, floor and door vinyl, mall interior) | vishal_offset posts | Home · Large Format · Work |
+| `press/pp-agarbatti-boxes.webp` | vishal_offset post (Anahata) | Home · Printing & Packaging · Work |
+| `sajavvat/conversation-passport.webp` | sajavvat_india post | Sajavvat · Work |
+| `sajavvat/peacock-envelopes.webp` | sajavvat_india post | Home hero |
+
+Page names above follow the current structure: the old Services page is now Printing & Packaging, and Legacy is now About Us.
+
 To swap a photo, replace the file at the same path (same aspect ratio) and push.
 Reel covers from Instagram are only 640–720 px wide; for sharper results, export
 the original photo from the phone instead.

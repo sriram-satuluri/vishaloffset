@@ -25,7 +25,8 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
+  // Production is HTTPS-only; on the http:// dev server this would break same-origin fetches.
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
@@ -45,6 +46,13 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+    ];
+  },
+  // Old routes from the previous site structure.
+  async redirects() {
+    return [
+      { source: "/legacy", destination: "/about", permanent: true },
+      { source: "/services", destination: "/printing-packaging", permanent: true },
     ];
   },
 };

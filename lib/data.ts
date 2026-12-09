@@ -1,25 +1,24 @@
-// ─── SITE ─────────────────────────────────────────────────────────
+// ─── SITE & BRAND STORY ───────────────────────────────────────────
+// Positioning comes from the owner's brief (docs/brief.md).
 export const SITE = {
   url: "https://vishaloffset.vercel.app",
   name: "Vishal Offset",
   description:
-    "A three-generation offset and digital press on Ajwa Road, Vadodara. Business cards to hoardings — printed, finished and delivered under one roof since 1983.",
+    "Since 1983, three generations of print and creative excellence in Vadodara — commercial printing and packaging, large-format and mall branding, and wedding stationery and gifting through Sajavvat.",
 };
+
+/** The recurring brand line, used across the site. */
+export const BRAND_LINE = "Since 1983 | Three Generations of Print & Creative Excellence";
+/** What a visitor should feel. */
+export const PROMISE = "Impressed by what's possible. Confident in who's making it.";
 
 // The four process inks. Every accent on the site is one of these.
 export type Ink = "cyan" | "magenta" | "yellow";
 
 // Tailwind needs full class names in source, so map ink → classes here.
-export const INK_BG: Record<Ink, string> = {
-  cyan: "bg-cyan",
-  magenta: "bg-magenta",
-  yellow: "bg-yellow",
-};
-export const INK_TEXT_ON: Record<Ink, string> = {
-  cyan: "text-ink",
-  magenta: "text-paper",
-  yellow: "text-ink",
-};
+export const INK_BG: Record<Ink, string> = { cyan: "bg-cyan", magenta: "bg-magenta", yellow: "bg-yellow" };
+export const INK_TEXT_ON: Record<Ink, string> = { cyan: "text-ink", magenta: "text-paper", yellow: "text-ink" };
+export const INK_TEXT: Record<Ink, string> = { cyan: "text-cyan", magenta: "text-magenta", yellow: "text-[#B89500]" };
 export const INK_HOVER_TINT: Record<Ink, string> = {
   cyan: "hover:bg-cyan/25",
   magenta: "hover:bg-magenta/15",
@@ -31,13 +30,18 @@ export const INK_SHADOW: Record<Ink, string> = {
   yellow: "shadow-[10px_10px_0_0_var(--color-yellow)]",
 };
 
-// ─── NAVIGATION ───────────────────────────────────────────────────
-export const NAV_LINKS = [
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/#work" },
-  { label: "Sajavvat", href: "/sajavvat" },
-  { label: "Legacy", href: "/legacy" },
+// ─── NAVIGATION (owner's menu) ────────────────────────────────────
+export type NavLink = { label: string; href: string; badge?: string };
+
+export const NAV_LINKS: NavLink[] = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Printing & Packaging", href: "/printing-packaging" },
+  { label: "Large Format & Signage", href: "/large-format" },
+  { label: "Our Work", href: "/work" },
+  { label: "Sajavvat", href: "/sajavvat", badge: "Creative Studio" },
 ];
+export const CONTACT_LINK = { label: "Contact", href: "/contact" };
 
 // ─── CONTACT ──────────────────────────────────────────────────────
 export const CONTACT = {
@@ -61,132 +65,167 @@ export function whatsappLink(message: string): string {
 }
 
 // ─── PHOTOS ───────────────────────────────────────────────────────
-// All photos come from @vishal_offset and @sajavvat_india, cropped and
-// upscaled into /public/images. See docs/photos.md for the source posts.
+// All photos come from @vishal_offset and @sajavvat_india. See docs/photos.md.
 export type Photo = { src: string; alt: string };
 
-export const HERO_PROOFS: { ink: Ink; photo: Photo }[] = [
-  { ink: "magenta", photo: { src: "/images/press/ink-rollers.webp", alt: "Magenta and yellow ink on the offset press rollers" } },
-  { ink: "cyan", photo: { src: "/images/sajavvat/peacock-envelopes.webp", alt: "Printed peacock and palace envelopes by Sajavvat" } },
-  { ink: "yellow", photo: { src: "/images/press/digital-press-head.webp", alt: "Digital press print head with cyan, magenta and yellow inks" } },
+/** Hero: one oversized composition of printed output in action. */
+export const HERO_COMPOSITION: { ink: Ink; photo: Photo }[] = [
+  { ink: "magenta", photo: { src: "/images/press/lf-cutout-display.webp", alt: "A large printed cut-out display installation" } },
+  { ink: "cyan", photo: { src: "/images/press/work-mall-hoarding.webp", alt: "Festive entrance branding at a shopping mall" } },
+  { ink: "yellow", photo: { src: "/images/press/floor-paper-stacks.webp", alt: "Stacks of freshly printed sheets" } },
+  { ink: "cyan", photo: { src: "/images/sajavvat/peacock-envelopes.webp", alt: "Printed envelopes by Sajavvat" } },
 ];
 
-// ─── SERVICES ─────────────────────────────────────────────────────
-export type Service = { num: string; title: string; desc: string; spec: string; ink: Ink };
-
-export const SERVICES: Service[] = [
-  { num: "01", ink: "cyan",    title: "Business Cards",          spec: "300–600 gsm · foil · spot UV · soft-touch", desc: "The first thing a client holds. We make it heavy enough to remember." },
-  { num: "02", ink: "magenta", title: "Calendars",               spec: "Wall · desk · pocket · wiro-bound",         desc: "Twelve months of your brand on someone's desk." },
-  { num: "03", ink: "yellow",  title: "Pamphlets & Flyers",      spec: "A6–A3 · 90–170 gsm · one or both sides",    desc: "Fast runs, crisp colour, ready for the event." },
-  { num: "04", ink: "cyan",    title: "Brochures & Catalogues",  spec: "Folded · saddle-stitch · perfect-bound",    desc: "Your whole story, bound properly." },
-  { num: "05", ink: "magenta", title: "Large Format",            spec: "Flex · vinyl · standees · up to 60 ft",     desc: "Hoardings and standees that read from across the road." },
-  { num: "06", ink: "yellow",  title: "Vinyl, Translite & Canvas", spec: "Backlit · wraps · fine-art canvas",       desc: "Retail displays that glow, wrap and last." },
-  { num: "07", ink: "cyan",    title: "Specialty Finishes",      spec: "Hot foil · emboss · deboss · spot UV",      desc: "The details people run their thumb over." },
-  { num: "08", ink: "magenta", title: "Variable Data",           spec: "Names · numbers · QR · runs from 1 copy",   desc: "Every copy different. Every copy right." },
-  { num: "09", ink: "yellow",  title: "Post-Print Finishing",    spec: "Lamination · die-cut · crease · binding",   desc: "Finished in-house, so nothing leaves half-done." },
-];
-
-export const MATERIALS = ["Coated paper", "Textured stock", "Recyclable kraft", "Vinyl", "Flex", "Translite", "Canvas", "Silver foil", "Gold foil", "Satin"];
-
-export const EQUIPMENT = [
-  "High-speed offset press", "Multi-colour Image Runner", "Roland eco-solvent 5 ft",
-  "Auto insert folder", "Program cutter", "UV coater", "Die-cutting & creasing",
-  "Lamination", "Spiral binding", "Saddle stitching",
-];
-
-/** Real shots from the press floor, shown on /services. */
-export const PRESS_FLOOR: Photo[] = [
-  { src: "/images/press/floor-wide.webp", alt: "The offset press floor on Ajwa Road" },
-  { src: "/images/press/floor-press-run.webp", alt: "Sheets running through the high-speed press" },
-  { src: "/images/press/floor-paper-stacks.webp", alt: "Stacks of printed sheets ready for finishing" },
-  { src: "/images/press/floor-guillotine.webp", alt: "A stack trimmed on the program cutter" },
-  { src: "/images/press/floor-cutter-panel.webp", alt: "Setting a cut on the programmable cutter" },
-  { src: "/images/press/floor-paper-bay.webp", alt: "Paper stock bay beside the presses" },
-];
-
-// ─── WORK (from @vishal_offset) ───────────────────────────────────
-export type WorkItem = { title: string; spec: string; image: string; ink: Ink };
-
-export const WORK: WorkItem[] = [
-  { title: "Gold-foil art card",      spec: "Gold foiling · illustrated print", ink: "yellow",  image: "/images/press/work-gold-foil-card.webp" },
-  { title: "Rigid drawer box",        spec: "Premium skincare packaging",       ink: "cyan",    image: "/images/press/work-drawer-box.webp" },
-  { title: "Custom sticker sheets",   spec: "Die-cut labels · branding",        ink: "magenta", image: "/images/press/work-stickers.webp" },
-  { title: "Festive retail display",  spec: "POS standee · cut-out",            ink: "yellow",  image: "/images/press/work-modak-display.webp" },
-  { title: "Display box",             spec: "POS display · fashion retail",     ink: "magenta", image: "/images/press/work-display-box.webp" },
-  { title: "Mall entrance hoarding",  spec: "Large format · flex",              ink: "cyan",    image: "/images/press/work-mall-hoarding.webp" },
-  { title: "School booklets",         spec: "Printed · pinned · bound",         ink: "yellow",  image: "/images/press/work-booklets.webp" },
-  { title: "Hospital file printing",  spec: "Offset · high-volume run",         ink: "magenta", image: "/images/press/work-file-printing.webp" },
-];
-
-// Placeholder — replace with a real client quote before launch.
-export const TESTIMONIAL = {
-  text: "Eight years in, and they still catch colour issues before we do. We don't send print anywhere else.",
-  name: "Priya Desai",
-  company: "Desai Fashion House",
-};
-
-// ─── SAJAVVAT ─────────────────────────────────────────────────────
-export const SAJAVVAT = {
-  name: "Sajavvat",
-  tagline: "The creative wing of Vishal Offset",
-  promise: "Gifting that doesn't look like everyone else's.",
-  intro:
-    "Custom envelopes, festive decor and hampers — designed in Vadodara and printed on our own press, for the days worth dressing up.",
-  handle: "@sajavvat_india",
-  seasons: ["Ganesh Chaturthi", "Navratri", "Diwali", "Wedding season", "Raksha Bandhan", "Year-end gifting"],
-};
-
-export type SajavvatCollection = {
-  id: string;
+// ─── THE THREE VERTICALS ──────────────────────────────────────────
+export type Vertical = {
+  id: "printing" | "large-format" | "sajavvat";
+  href: string;
+  number: string;
   title: string;
-  blurb: string;
-  items: string[];
+  lede: string;
+  applications: string[];
   image: Photo;
   ink: Ink;
 };
 
-export const SAJAVVAT_COLLECTIONS: SajavvatCollection[] = [
+export const VERTICALS: Vertical[] = [
   {
-    id: "stationery",
-    title: "Envelopes & Event Stationery",
-    blurb: "Passport-style invites for destination weddings, scallop-edged notes on textured stock, and envelopes made to match.",
-    items: ["Custom envelopes", "Destination invites", "Scallop notes", "Welcome bags"],
-    image: { src: "/images/sajavvat/stationery.webp", alt: "Passport-style destination wedding invitations" },
-    ink: "cyan",
-  },
-  {
-    id: "decor",
-    title: "Festive Decor",
-    blurb: "Rangoli, reimagined as ready-to-place printed pieces. Ganpati setups and danglers in jasud, lotus and peacock motifs.",
-    items: ["Decorative rangoli", "Ganpati decor", "Danglers & toran", "DIY kits"],
-    image: { src: "/images/sajavvat/decor.webp", alt: "Peacock-themed Ganpati decor setup by Sajavvat" },
+    id: "large-format",
+    href: "/large-format",
+    number: "01",
+    title: "Digital & Large Format Printing",
+    lede: "Mall branding, retail displays and signage — printed big and built to be seen.",
+    applications: ["Shopping mall branding", "Retail & in-store displays", "Flex & backlit displays", "Indoor & outdoor signage", "Sunboard & foamsheet signage", "Window & wall graphics"],
+    image: { src: "/images/press/lf-shoppers-launch.webp", alt: "New-launch vinyl branding at a Shoppers Stop store" },
     ink: "magenta",
   },
   {
-    id: "gifting",
-    title: "Hampers & Gifting",
-    blurb: "Diwali and Rakhi hampers, collapsible hamper bags and custom boxes — for your team, your clients and your family.",
-    items: ["Diwali hampers", "Rakhi hampers", "Collapsible bags", "Corporate gifting"],
-    image: { src: "/images/sajavvat/gifting.webp", alt: "Diwali gift hamper basket by Sajavvat" },
+    id: "printing",
+    href: "/printing-packaging",
+    number: "02",
+    title: "Commercial Printing & Packaging",
+    lede: "Offset and digital printing for the labels, inserts, collateral and boxes a business runs on.",
+    applications: ["Offset & digital printing", "Labels & stickers", "Pharma inserts", "Brochures, catalogues & flyers", "Cartons & premium boxes"],
+    image: { src: "/images/press/work-drawer-box.webp", alt: "Premium rigid drawer box printed for Ampaero" },
+    ink: "cyan",
+  },
+  {
+    id: "sajavvat",
+    href: "/sajavvat",
+    number: "03",
+    title: "Creative & Gifting Solutions by Sajavvat",
+    lede: "Wedding stationery, curated hampers and gifting from the press's own creative studio.",
+    applications: ["Wedding stationery", "Corporate & personalised gifting", "Curated hampers", "Event stationery & celebration essentials"],
+    image: { src: "/images/sajavvat/stationery.webp", alt: "Passport-style wedding invitations by Sajavvat" },
     ink: "yellow",
   },
 ];
 
-export const SAJAVVAT_FEATURE: Photo = {
-  src: "/images/sajavvat/ganesh-rangoli.webp",
-  alt: "Printed Ganesh rangoli with marigolds and diyas",
+// ─── SHOWCASES ────────────────────────────────────────────────────
+export type Project = {
+  title: string;
+  context: string;
+  client?: string; // only where the client is visible on the work or named in the post
+  vertical: Vertical["id"];
+  image: string;
+  ink: Ink;
 };
 
-export const SAJAVVAT_GALLERY: Photo[] = [
-  { src: "/images/sajavvat/gallery-1.webp", alt: "Lotus and cow pichwai-print envelopes" },
-  { src: "/images/sajavvat/gallery-2.webp", alt: "Scallop-edged note for a destination wedding" },
-  { src: "/images/sajavvat/gallery-3.webp", alt: "Lotus-themed Ganpati decor" },
-  { src: "/images/sajavvat/gallery-4.webp", alt: "Luxe Rakhi hamper box with satin bow" },
-  { src: "/images/sajavvat/gallery-5.webp", alt: "Peacock and palace printed envelopes" },
-  { src: "/images/sajavvat/gallery-6.webp", alt: "Wedding welcome bags with printed schedule" },
+export const PROJECTS: Project[] = [
+  // Large format
+  { title: "Festive entrance branding", context: "Shopping mall entrance gate", client: "Intune", vertical: "large-format", image: "/images/press/work-mall-hoarding.webp", ink: "magenta" },
+  { title: "New-launch vinyl branding", context: "Store launch, Shoppers Stop", vertical: "large-format", image: "/images/press/lf-shoppers-launch.webp", ink: "cyan" },
+  { title: "Illustrated cut-out display", context: "Printed and mounted standee", vertical: "large-format", image: "/images/press/lf-cutout-display.webp", ink: "yellow" },
+  { title: "Modak Fest in-store display", context: "Festive POS cut-out", client: "Jagdish", vertical: "large-format", image: "/images/press/work-modak-display.webp", ink: "magenta" },
+  { title: "Retail display box", context: "Point-of-sale display", vertical: "large-format", image: "/images/press/work-display-box.webp", ink: "cyan" },
+  { title: "Floor vinyl graphics", context: "Retail and mall floors", vertical: "large-format", image: "/images/press/lf-floor-vinyl.webp", ink: "yellow" },
+  { title: "Push / pull door vinyl", context: "Premium vinyl signage", vertical: "large-format", image: "/images/press/lf-door-vinyl.webp", ink: "magenta" },
+  // Printing & packaging
+  { title: "Gold-foil premium boxes", context: "Foil and digital printing", client: "Anahata Organic", vertical: "printing", image: "/images/press/work-gold-foil-card.webp", ink: "yellow" },
+  { title: "Agarbatti boxes on recyclable kraft", context: "Gold foil on brown paper", client: "Anahata", vertical: "printing", image: "/images/press/pp-agarbatti-boxes.webp", ink: "cyan" },
+  { title: "Rigid drawer box", context: "Premium skincare packaging", client: "Ampaero", vertical: "printing", image: "/images/press/work-drawer-box.webp", ink: "magenta" },
+  { title: "Custom sticker sheets", context: "Die-cut labels", vertical: "printing", image: "/images/press/work-stickers.webp", ink: "yellow" },
+  { title: "Booklets, pinned and bound", context: "Printing and finishing", vertical: "printing", image: "/images/press/work-booklets.webp", ink: "cyan" },
+  { title: "Hospital file printing", context: "High-volume offset run", vertical: "printing", image: "/images/press/work-file-printing.webp", ink: "magenta" },
+  // Sajavvat
+  { title: "Conversation Passport", context: "Event stationery", client: "The No Full Stop Club × Gallery White", vertical: "sajavvat", image: "/images/sajavvat/conversation-passport.webp", ink: "yellow" },
+  { title: "Destination wedding invitations", context: "Passport-style stationery", vertical: "sajavvat", image: "/images/sajavvat/stationery.webp", ink: "cyan" },
+  { title: "Peacock Ganpati decor", context: "Celebration essentials", vertical: "sajavvat", image: "/images/sajavvat/decor.webp", ink: "magenta" },
+  { title: "Curated Diwali hamper", context: "Festive gifting", vertical: "sajavvat", image: "/images/sajavvat/gifting.webp", ink: "yellow" },
+];
+
+/** Projects with a named client — used as "selected work" evidence on the home page. */
+export const SELECTED_WORK = PROJECTS.filter((p) => p.client);
+
+// ─── LARGE FORMAT & SIGNAGE PAGE ──────────────────────────────────
+export type Application = { title: string; desc: string };
+
+export const LARGE_FORMAT_APPLICATIONS: Application[] = [
+  { title: "Shopping mall branding & display graphics", desc: "Entrance gates, launch graphics and festive campaigns across mall floors." },
+  { title: "Retail & in-store promotional displays", desc: "Display boxes, cut-outs and point-of-sale standees, placed where buying decisions happen." },
+  { title: "Flex banners & backlit displays", desc: "Front-lit flex and backlit translites for hoardings, facades and lightboxes." },
+  { title: "Indoor & outdoor signage", desc: "Directional, safety and brand signage, made for the conditions it lives in." },
+  { title: "Sunboard & foamsheet signage", desc: "Light, rigid boards for wayfinding and displays — UV-resistant and weatherproof." },
+  { title: "Window graphics & wall branding", desc: "Vinyl on glass, walls, doors and floors — from launch windows to floor stickers." },
+];
+
+export const LARGE_FORMAT_CAPABILITY = {
+  photo: { src: "/images/press/digital-press-head.webp", alt: "The wide-format digital printer's print head and ink cartridges" } as Photo,
+  title: "Eco-solvent wide-format, in-house.",
+  points: [
+    "Roland eco-solvent printing up to 5 ft wide",
+    "Eco-friendly inks, waterproof and weather-resistant",
+    "UV-stable colour that resists fading",
+    "Suited to indoor and outdoor branding",
+  ],
+};
+
+// ─── PRINTING & PACKAGING PAGE ────────────────────────────────────
+export const PRINTING_APPLICATIONS: Application[] = [
+  { title: "Offset & digital printing", desc: "Offset for high volumes at a lower cost per unit; digital for short runs, fast turnarounds and variable data." },
+  { title: "Labels & stickers", desc: "Product labels, die-cut stickers and sticker sheets for brands and packaging." },
+  { title: "Pharma inserts", desc: "High-volume inserts, folded on our automatic insert folder and ready for packing." },
+  { title: "Brochures, catalogues, flyers & collateral", desc: "Marketing material that holds colour, folds clean and binds properly." },
+  { title: "Cartons & premium packaging", desc: "Rigid boxes, cartons and foil-finished packaging, including on recyclable kraft." },
+  { title: "Finishing, under the same roof", desc: "Lamination, UV coating, die-cutting, folding, pinning and binding." },
+];
+
+/** Machinery shown only where it proves a capability. */
+export const PRINTING_CAPABILITY: (Photo & { caption: string })[] = [
+  { src: "/images/press/floor-press-run.webp", alt: "Sheets running through the offset press", caption: "High-speed offset for long runs" },
+  { src: "/images/press/floor-guillotine.webp", alt: "A printed stack trimmed on the program cutter", caption: "Programmable cutting to size" },
+  { src: "/images/press/floor-paper-stacks.webp", alt: "Finished stacks of printed sheets", caption: "Volume, finished and stacked" },
+];
+
+export const MATERIALS = ["Coated paper", "Textured stock", "Recyclable kraft", "Vinyl", "Flex", "Translite", "Sunboard", "Foamsheet", "Canvas", "Gold & silver foil"];
+
+export const EQUIPMENT = [
+  "High-speed offset press", "Multi-colour Image Runner (digital)", "Roland eco-solvent 5 ft",
+  "Automatic insert folder", "Program cutter", "UV coater", "Die-cutting & creasing",
+  "Lamination", "Spiral binding", "Saddle stitching",
+];
+
+// Useful questions only, answered from the press's own published information.
+export type Faq = { q: string; a: string };
+
+export const PRINTING_FAQ: Faq[] = [
+  { q: "Offset or digital — which do I need?", a: "Offset suits high volumes at a lower cost per unit. Digital suits smaller batches, quick turnarounds and personalised or variable data. Tell us the job and we'll recommend the right one." },
+  { q: "Can you print small quantities?", a: "Yes. Digital printing makes short runs economical, with quick set-up." },
+  { q: "What's the minimum order for custom packaging?", a: "Custom packaging starts from 200 pieces." },
+];
+
+export const LARGE_FORMAT_FAQ: Faq[] = [
+  { q: "Is eco-solvent vinyl suitable outdoors?", a: "Yes. Eco-solvent prints are waterproof, weather-resistant and UV-stable, so colours hold up indoors and out." },
+  { q: "Do you make sunboard signage?", a: "Yes — vinyl mounted on sunboard for wayfinding and directional signs. It is UV-resistant, weatherproof and long-lasting." },
 ];
 
 // ─── LEGACY ───────────────────────────────────────────────────────
+export const LEGACY_PILLARS = [
+  { word: "Trust", desc: "Earned since 1983, one finished job at a time.", ink: "cyan" as Ink },
+  { word: "Knowledge", desc: "Four decades of know-how in ink, paper, vinyl and finishing, handed from one generation to the next.", ink: "magenta" as Ink },
+  { word: "Relationships", desc: "Maintained across generations — of our family, and of the businesses we print for.", ink: "yellow" as Ink },
+];
+
 export type FamilyMember = { initial: string; name: string; role: string; bio: string; ink: Ink };
 
 export const FAMILY: FamilyMember[] = [
@@ -208,7 +247,79 @@ export const FAMILY: FamilyMember[] = [
     initial: "D",
     name: "Durva Nimbalkar",
     role: "Third generation",
-    bio: "Carrying the craft forward — and the creative mind behind Sajavvat, the press's wing for envelopes, decor and gifting.",
+    bio: "Carrying the craft forward — and the creative mind behind Sajavvat, the press's studio for stationery and gifting.",
     ink: "yellow",
   },
 ];
+
+// ─── SAJAVVAT ─────────────────────────────────────────────────────
+export const SAJAVVAT = {
+  name: "Sajavvat",
+  tagline: "The creative studio of Vishal Offset",
+  promise: "Gifting that doesn't look like everyone else's.",
+  intro:
+    "Wedding stationery, curated hampers and gifting — designed in Vadodara and printed on our own press, for the days worth dressing up.",
+  handle: "@sajavvat_india",
+  seasons: ["Weddings", "Ganesh Chaturthi", "Navratri", "Diwali", "Raksha Bandhan", "Corporate gifting"],
+};
+
+export type SajavvatCollection = {
+  id: string;
+  title: string;
+  blurb: string;
+  items: string[];
+  image: Photo;
+  ink: Ink;
+};
+
+export const SAJAVVAT_COLLECTIONS: SajavvatCollection[] = [
+  {
+    id: "wedding",
+    title: "Wedding Stationery",
+    blurb: "Invitations, envelopes and itineraries — including passport-style suites for destination weddings.",
+    items: ["Invitation suites", "Custom envelopes", "Passport itineraries", "Welcome notes"],
+    image: { src: "/images/sajavvat/stationery.webp", alt: "Passport-style destination wedding invitations" },
+    ink: "cyan",
+  },
+  {
+    id: "gifting",
+    title: "Corporate & Personalised Gifting",
+    blurb: "Gifts for teams, clients and family, packed in boxes that are printed, wrapped and finished to match.",
+    items: ["Corporate gifts", "Personalised boxes", "Return favours", "Wedding welcome bags"],
+    image: { src: "/images/sajavvat/gallery-4.webp", alt: "Luxe gift box with a satin bow" },
+    ink: "magenta",
+  },
+  {
+    id: "hampers",
+    title: "Curated Hampers",
+    blurb: "Diwali and Rakhi hampers, collapsible hamper bags and seasonal collections, curated end to end.",
+    items: ["Diwali hampers", "Rakhi hampers", "Collapsible hamper bags", "Seasonal collections"],
+    image: { src: "/images/sajavvat/gifting.webp", alt: "Diwali gift hamper basket by Sajavvat" },
+    ink: "yellow",
+  },
+  {
+    id: "event",
+    title: "Event Stationery & Celebration Essentials",
+    blurb: "Event stationery, decorative rangoli and Ganpati decor — the printed pieces that set the scene.",
+    items: ["Event stationery", "Decorative rangoli", "Ganpati decor", "Danglers & toran"],
+    image: { src: "/images/sajavvat/decor.webp", alt: "Peacock-themed Ganpati decor setup by Sajavvat" },
+    ink: "cyan",
+  },
+];
+
+export const SAJAVVAT_FEATURE: Photo = {
+  src: "/images/sajavvat/ganesh-rangoli.webp",
+  alt: "Printed Ganesh rangoli with marigolds and diyas",
+};
+
+export const SAJAVVAT_GALLERY: Photo[] = [
+  { src: "/images/sajavvat/gallery-1.webp", alt: "Lotus and cow pichwai-print envelopes" },
+  { src: "/images/sajavvat/gallery-2.webp", alt: "Scallop-edged note for a destination wedding" },
+  { src: "/images/sajavvat/gallery-3.webp", alt: "Lotus-themed Ganpati decor" },
+  { src: "/images/sajavvat/conversation-passport.webp", alt: "Conversation Passport event stationery" },
+  { src: "/images/sajavvat/gallery-5.webp", alt: "Peacock and palace printed envelopes" },
+  { src: "/images/sajavvat/gallery-6.webp", alt: "Wedding welcome bags with printed schedule" },
+];
+
+/** Quick picks on the enquiry ticket. */
+export const ENQUIRY_PICKS = ["Mall branding", "Signage", "Labels & stickers", "Packaging", "Wedding stationery", "Hampers"];

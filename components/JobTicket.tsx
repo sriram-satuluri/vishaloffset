@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { RegMark, Slug } from "@/components/Print";
-import { CONTACT, SERVICES, whatsappLink } from "@/lib/data";
+import { CONTACT, ENQUIRY_PICKS, whatsappLink } from "@/lib/data";
 
 type Ticket = { name: string; phone: string; job: string; qty: string; when: string };
 const EMPTY: Ticket = { name: "", phone: "", job: "", qty: "", when: "" };
@@ -58,7 +58,7 @@ export default function JobTicket() {
         <div className="py-10 text-center">
           <p className="font-display text-3xl font-extrabold tracking-tight">Ticket sent to WhatsApp.</p>
           <p className="mt-3 text-ink/60">
-            Hit send in WhatsApp and we&rsquo;ll reply within one working day. No WhatsApp?{" "}
+            Hit send in WhatsApp and we&rsquo;ll get back to you with a price and next steps. No WhatsApp?{" "}
             <a href={mailto} className="underline decoration-magenta decoration-2 underline-offset-4">
               Email it instead
             </a>
@@ -100,14 +100,14 @@ export default function JobTicket() {
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1" aria-label="Quick picks">
-            {SERVICES.slice(0, 5).map((s) => (
+            {ENQUIRY_PICKS.map((pick) => (
               <button
-                key={s.title}
+                key={pick}
                 type="button"
-                onClick={() => setT((p) => ({ ...p, job: p.job ? p.job : `${s.title} — ` }))}
+                onClick={() => setT((p) => ({ ...p, job: p.job ? p.job : `${pick} — ` }))}
                 className="px-3 py-1.5 rounded-full border border-ink/20 text-sm hover:bg-yellow hover:border-yellow transition-colors"
               >
-                {s.title}
+                {pick}
               </button>
             ))}
           </div>

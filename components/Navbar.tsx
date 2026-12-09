@@ -4,9 +4,25 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import { NAV_LINKS } from "@/lib/data";
+import { CONTACT_LINK, NAV_LINKS } from "@/lib/data";
+
+function SinceBadge() {
+  return (
+    <span className="hidden sm:inline-flex items-center h-6 px-2.5 rounded-full bg-cyan/15 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/70">
+      Since 1983
+    </span>
+  );
+}
+
+function StudioBadge() {
+  return (
+    <span className="inline-flex items-center h-5 px-2 rounded-full bg-magenta/12 font-mono text-[9px] uppercase tracking-[0.12em] text-magenta">
+      Creative Studio
+    </span>
+  );
+}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -22,12 +38,13 @@ export default function Navbar() {
 
   // Close the drawer when resizing up to desktop (links close it on click)
   useEffect(() => {
-    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
+    const onResize = () => window.innerWidth >= 1280 && setOpen(false);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const isActive = (href: string) => !href.includes("#") && pathname === href;
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const desktopLinks = NAV_LINKS.filter((l) => l.href !== "/");
 
   return (
     <>
@@ -36,19 +53,21 @@ export default function Navbar() {
           scrolled ? "border-ink/10" : "border-transparent"
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-5 lg:px-10 h-16 lg:h-[72px] flex items-center justify-between">
-          <Link href="/" aria-label="Vishal Offset — home">
+        <nav className="max-w-7xl mx-auto px-5 lg:px-10 h-16 lg:h-[72px] flex items-center justify-between gap-6">
+          <Link href="/" aria-label="Vishal Offset — home" className="flex items-center gap-3 shrink-0">
             <Logo />
+            <SinceBadge />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-9">
-            {NAV_LINKS.map((l) => (
+          <div className="hidden xl:flex items-center gap-7">
+            {desktopLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="relative text-[15px] font-medium text-ink/80 hover:text-ink transition-colors"
+                className="relative flex items-center gap-2 text-[14px] font-medium text-ink/80 hover:text-ink transition-colors whitespace-nowrap"
               >
                 {l.label}
+                {l.badge && <StudioBadge />}
                 {isActive(l.href) && (
                   <motion.span layoutId="nav-ink" className="absolute -bottom-1.5 left-0 right-0 h-[3px] bg-magenta" />
                 )}
@@ -58,14 +77,14 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/#quote"
-              className="hidden sm:inline-flex items-center h-10 px-5 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-magenta transition-colors"
+              href={CONTACT_LINK.href}
+              className="hidden sm:inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-magenta transition-colors"
             >
-              Get a quote
+              {CONTACT_LINK.label} <ArrowUpRight className="w-4 h-4" />
             </Link>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="lg:hidden w-10 h-10 grid place-items-center rounded-full border border-ink/15"
+              className="xl:hidden w-10 h-10 grid place-items-center rounded-full border border-ink/15"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
@@ -82,25 +101,28 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 z-40 lg:hidden bg-paper border-b border-ink/10 shadow-lg"
+            className="fixed inset-x-0 top-16 lg:top-[72px] z-40 xl:hidden bg-paper border-b border-ink/10 shadow-lg"
           >
-            <div className="px-5 py-6 flex flex-col">
+            <div className="max-w-7xl mx-auto px-5 lg:px-10 py-5 flex flex-col">
               {NAV_LINKS.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="py-3 font-display text-2xl font-bold tracking-tight border-b border-ink/10"
+                  className={`flex items-center justify-between py-3.5 border-b border-ink/10 text-lg ${
+                    isActive(l.href) ? "font-bold" : "font-medium text-ink/80"
+                  }`}
                 >
                   {l.label}
+                  {l.badge && <StudioBadge />}
                 </Link>
               ))}
               <Link
-                href="/#quote"
+                href={CONTACT_LINK.href}
                 onClick={() => setOpen(false)}
-                className="mt-6 inline-flex justify-center items-center h-12 rounded-full bg-ink text-paper font-semibold"
+                className="flex items-center justify-between py-3.5 text-lg font-medium text-ink/80"
               >
-                Get a quote
+                {CONTACT_LINK.label} <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
           </motion.div>
