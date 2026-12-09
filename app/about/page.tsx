@@ -45,7 +45,7 @@ export default function AboutPage() {
               <Reveal>
                 <p className="text-lg leading-relaxed text-ink/75">
                   More than forty years on, Vishal Offset is much more than a traditional printing press. The same floor
-                  now produces commercial printing and packaging, large-format branding for shopping malls and retail,
+                  now produces commercial printing and packaging, large-format backdrops and branding for events, retail and any space that needs to stand out,
                   and — through Sajavvat — wedding stationery and curated gifting.
                 </p>
               </Reveal>

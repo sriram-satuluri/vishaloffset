@@ -9,9 +9,9 @@ import { Slug } from "@/components/Print";
 import { BRAND_LINE, INK_TEXT, PROJECTS, VERTICALS } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Our Work — Mall Branding, Packaging & Stationery",
+  title: "Our Work — Large Format, Packaging & Stationery",
   description:
-    "Selected projects by Vishal Offset: mall and retail branding, displays and signage, labels and premium packaging, and event and wedding stationery by Sajavvat.",
+    "Selected projects by Vishal Offset: large-format branding, displays and signage, labels and premium packaging, and event and wedding stationery by Sajavvat.",
   alternates: { canonical: "/work" },
 };
 
@@ -23,7 +23,7 @@ export default function WorkPage() {
         <PageHero
           eyebrow={`Our work · ${BRAND_LINE}`}
           title={"Real work.\nReal clients."}
-          lede="A selection of jobs from the press floor — mall launches, retail displays, premium packaging and celebration stationery. Every photo here is our own."
+          lede="A selection of jobs from the press floor — brand launches, displays and signage, premium packaging and celebration stationery. Every photo here is our own."
         />
 
         {VERTICALS.map((v, vi) => {

@@ -44,7 +44,7 @@ export default function HomePage() {
 
               <Reveal delay={0.9}>
                 <p className="mt-8 max-w-xl text-lg lg:text-xl leading-relaxed text-ink/70">
-                  From mall-sized branding to the envelope in your hand, Vishal Offset has been turning ideas into
+                  From a stage-sized backdrop to the envelope in your hand, Vishal Offset has been turning ideas into
                   things you can touch since 1983.
                 </p>
                 <p className="mt-4 font-serif italic text-2xl text-ink/80">{PROMISE}</p>
@@ -164,10 +164,10 @@ export default function HomePage() {
             <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
               <div className="max-w-3xl">
                 <Slug className="text-magenta mb-4">Large format & signage</Slug>
-                <h2 className={h2}>Built for the mall floor.</h2>
+                <h2 className={h2}>Any space. Any setup. Made to stand out.</h2>
                 <p className="mt-6 text-lg text-paper/70 leading-relaxed max-w-2xl">
-                  Entrance gates, launch windows, in-store displays, floor graphics and signage — printed in-house on
-                  our eco-solvent wide-format line and finished to go up on time.
+                  Stage backdrops, brand launches, exhibition stalls, storefronts, hoardings and signage — whatever the
+                  landscape, we print it in-house on our eco-solvent wide-format line and finish it to go up on time.
                 </p>
               </div>
               <Link href="/large-format" className="inline-flex items-center gap-2 font-semibold text-yellow hover:text-paper transition-colors shrink-0">
@@ -326,7 +326,7 @@ export default function HomePage() {
               <Slug className="text-ink/60 mb-4">Start a project</Slug>
               <h2 className={h2}>Tell us what you need made.</h2>
               <p className="mt-6 text-lg leading-relaxed text-ink/75 max-w-md">
-                A mall launch, a packaging run or a wedding suite — fill in the ticket and it lands straight in our
+                An event backdrop, a packaging run or a wedding suite — fill in the ticket and it lands straight in our
                 WhatsApp. We&rsquo;ll come back with a price and the next steps.
               </p>
               <Link href="/contact" className="mt-8 inline-flex items-center gap-2 font-semibold hover:underline underline-offset-4">

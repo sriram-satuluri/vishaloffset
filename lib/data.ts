@@ -4,7 +4,7 @@ export const SITE = {
   url: "https://vishaloffset.vercel.app",
   name: "Vishal Offset",
   description:
-    "Since 1983, three generations of print and creative excellence in Vadodara — commercial printing and packaging, large-format and mall branding, and wedding stationery and gifting through Sajavvat.",
+    "Since 1983, three generations of print and creative excellence in Vadodara — commercial printing and packaging, large-format backdrops, branding and signage for any space, and wedding stationery and gifting through Sajavvat.",
 };
 
 /** The recurring brand line, used across the site. */
@@ -94,8 +94,8 @@ export const VERTICALS: Vertical[] = [
     href: "/large-format",
     number: "01",
     title: "Digital & Large Format Printing",
-    lede: "Mall branding, retail displays and signage — printed big and built to be seen.",
-    applications: ["Shopping mall branding", "Retail & in-store displays", "Flex & backlit displays", "Indoor & outdoor signage", "Sunboard & foamsheet signage", "Window & wall graphics"],
+    lede: "Backdrops, branding and signage for any space or setup — printed big and made to stand out.",
+    applications: ["Event & stage backdrops", "Mall & retail branding", "Exhibition & stall graphics", "Hoardings, flex & backlit", "Indoor & outdoor signage", "Window, wall & floor graphics"],
     image: { src: "/images/press/lf-shoppers-launch.webp", alt: "New-launch vinyl branding at a Shoppers Stop store" },
     ink: "magenta",
   },
@@ -161,12 +161,12 @@ export const SELECTED_WORK = PROJECTS.filter((p) => p.client);
 export type Application = { title: string; desc: string };
 
 export const LARGE_FORMAT_APPLICATIONS: Application[] = [
-  { title: "Shopping mall branding & display graphics", desc: "Entrance gates, launch graphics and festive campaigns across mall floors." },
-  { title: "Retail & in-store promotional displays", desc: "Display boxes, cut-outs and point-of-sale standees, placed where buying decisions happen." },
-  { title: "Flex banners & backlit displays", desc: "Front-lit flex and backlit translites for hoardings, facades and lightboxes." },
-  { title: "Indoor & outdoor signage", desc: "Directional, safety and brand signage, made for the conditions it lives in." },
-  { title: "Sunboard & foamsheet signage", desc: "Light, rigid boards for wayfinding and displays — UV-resistant and weatherproof." },
-  { title: "Window graphics & wall branding", desc: "Vinyl on glass, walls, doors and floors — from launch windows to floor stickers." },
+  { title: "Event & stage backdrops", desc: "Stage backdrops, photo walls and venue branding for launches, conferences, weddings and festivals." },
+  { title: "Mall & retail branding", desc: "Entrance gates, launch windows, festive campaigns, cut-outs and in-store displays." },
+  { title: "Exhibition & stall graphics", desc: "Stall fascias, panels and standees that hold their own on a crowded floor." },
+  { title: "Hoardings, flex & backlit", desc: "Front-lit flex and backlit translites for hoardings, facades and lightboxes." },
+  { title: "Indoor & outdoor signage", desc: "Directional, safety and brand signage on sunboard, foamsheet and more — weatherproof where it needs to be." },
+  { title: "Window, wall & floor graphics", desc: "Vinyl on glass, walls, doors and floors — for showrooms, offices, cafés and stores." },
 ];
 
 export const LARGE_FORMAT_CAPABILITY = {
@@ -322,4 +322,4 @@ export const SAJAVVAT_GALLERY: Photo[] = [
 ];
 
 /** Quick picks on the enquiry ticket. */
-export const ENQUIRY_PICKS = ["Mall branding", "Signage", "Labels & stickers", "Packaging", "Wedding stationery", "Hampers"];
+export const ENQUIRY_PICKS = ["Backdrops & branding","Signage", "Labels & stickers", "Packaging", "Wedding stationery", "Hampers"];

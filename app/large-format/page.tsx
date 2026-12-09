@@ -8,9 +8,9 @@ import { RegMark, Slug } from "@/components/Print";
 import { BRAND_LINE, LARGE_FORMAT_APPLICATIONS, LARGE_FORMAT_CAPABILITY, LARGE_FORMAT_FAQ, PROJECTS } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Large Format & Signage — Mall Branding, Displays, Vinyl",
+  title: "Large Format & Signage — Backdrops, Branding, Displays",
   description:
-    "Shopping mall branding, retail displays, flex and backlit, indoor and outdoor signage, sunboard signage, window graphics and wall branding — printed in Vadodara on eco-solvent wide-format.",
+    "Event and stage backdrops, mall and retail branding, exhibition stalls, hoardings, flex and backlit, indoor and outdoor signage, and window, wall and floor graphics — printed in Vadodara on eco-solvent wide-format.",
   alternates: { canonical: "/large-format" },
 };
 
@@ -26,8 +26,8 @@ export default function LargeFormatPage() {
       <main>
         <PageHero
           eyebrow={`Large format & signage · ${BRAND_LINE}`}
-          title={"Built to be\nseen across\nthe mall."}
-          lede="For the teams who launch stores, run festive campaigns and dress retail floors: mall branding, displays and signage, printed and finished in-house."
+          title={"Any space.\nAny setup.\nHard to miss."}
+          lede="Event backdrops, store launches, exhibition stalls, hoardings and signage — whatever the backdrop or landscape, we print it big, finish it in-house and make it stand out."
         />
 
         {/* Applications */}
@@ -35,7 +35,7 @@ export default function LargeFormatPage() {
           <div className="max-w-7xl mx-auto px-5 lg:px-10">
             <Reveal className="mb-12">
               <Slug className="text-magenta mb-4">What we make</Slug>
-              <h2 className={h2}>From the entrance gate to the floor sticker.</h2>
+              <h2 className={h2}>From the stage backdrop to the floor sticker.</h2>
             </Reveal>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 border-t-2 border-l-2 border-ink">
               {LARGE_FORMAT_APPLICATIONS.map((a, i) => (
@@ -98,7 +98,7 @@ export default function LargeFormatPage() {
           </div>
         </section>
 
-        <EnquireBand heading="Planning a launch or a festive campaign?" />
+        <EnquireBand heading="Have a space that needs to stand out?" />
       </main>
       <Footer />
     </>
